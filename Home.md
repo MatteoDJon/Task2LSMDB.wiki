@@ -1,0 +1,6 @@
+There are listed the steps of the final documentation of the workgroup 2 from the course of Large Scale and Multi-Structured Data Bases of the University of Pisa
+
+1.  [Application Overview](https://github.com/guidogagl/LSMDB/wiki/Application-Overview)
+2. [Actors and Requirements](https://github.com/guidogagl/LSMDB/wiki/Actors-and-Requirements)
+3. [UML Diagram of Use Cases](https://github.com/guidogagl/LSMDB/wiki/UML-Diagram-of-Use-Cases)
+4. [UML Diagram of Analysis Classes](https://github.com/guidogagl/LSMDB/blob/master/img/classiDiAnalisi.png)

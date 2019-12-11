@@ -20,3 +20,5 @@ The system has to allow the users to carry out basic functions such as:
 
 **(Vi)** to delete an hotel present in the DB
 
+**(VIi)** modify one or more fields of an hotel in the DB
+

@@ -14,7 +14,7 @@ The system has to allow the users to carry out basic functions such as:
 
 **(ii)** to register
 
-**(iii)** to specify one or more fields and receive analytics and statistics about the result of the research
+**(iii)** to specify a nations and receive analytics and statistics about the result of the research
 
 **(IVi)** to add a new hotel in the DB
 

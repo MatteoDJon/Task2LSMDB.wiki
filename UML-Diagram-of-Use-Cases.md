@@ -9,3 +9,5 @@ The application provides to the user four different main functionalities:
 **3)Read statistics and analytics** The common user after the specification of a nation and additional optional field, will be able to read some statistics and analytics on the data present in the database
 
 **4)Add hotel** The administrator can insert a new hotel that from now on will be included in the analysis that are performed in the application
+
+**5)Find hotel** The administator can read all the information about a certain hotel he/she wants so that can modify them

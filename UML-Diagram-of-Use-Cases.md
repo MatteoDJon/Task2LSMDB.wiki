@@ -16,4 +16,4 @@ The application provides to the user  various different main functionalities:
 
 6)**Read cities** the user can read all the cities, of a certain nation, mapped in the db
 
-7)**Find hotel** The user can search for a specific hotel and, if it's present in the data, it will receive the associated information and generic ratings related
+7)**Find hotel** The user can search for a specific hotel and, if it's present in the data, it will receive the associated information, reviews and generic ratings related

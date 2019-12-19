@@ -1,9 +1,9 @@
 ## Main actors
 
-**Generic user**: the generic users is interested in monitoring the state of the hotellerie 
-in one or more nations
+**Generic user**: the generic user is interested in monitoring the state of the _hotellerie_ 
+in one or more nations.
 
-**Administrator**: the administrator has the rights to delete an hotel or an user from the db
+**Administrator**: the administrator is a user who has the right to delete an hotel or an user from the db
 ## Functional requirements
 
 The system has to allow the users to carry out basic functions such as:
@@ -20,4 +20,4 @@ The system has to allow the users to carry out basic functions such as:
 
 **(VIi)** to read all the nations or the cities on a specified nation
 
-**(VIIi)** to search for an hotel and, if it's present in the db, read the associated basic informations and ratings
+**(VIIi)** to look for an hotel and, if it's present in the db, read the associated basic information and ratings

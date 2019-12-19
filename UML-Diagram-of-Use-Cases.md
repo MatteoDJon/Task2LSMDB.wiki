@@ -1,5 +1,7 @@
 ![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/useCaseTask2.png)
 
+(click on this link if interested in a better view of the image https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/useCaseTask2.png)
+
 The application provides to the user  various different main functionalities:
 
 1)**Admin login**: the admin can confirm its identify by logging in using the credentials, namely username and password. From this point it will be able to perform, if it wants, operations denied to the common user, such as delete an user or an hotel from the database

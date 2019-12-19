@@ -6,7 +6,7 @@ This data requirement is strongly related to the main goal of the program, namel
 
 Other than that, it is interesting, and therefore done, to collect the last reviews on a hotel page for a double purpose:
 
--receive a general idea of the last trend of the hotel valutation
+- receive a general idea of the last trend of the hotel valutation
 
 - being able to detect possible "troll" reviewers,that can be deleted by the admin
 

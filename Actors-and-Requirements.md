@@ -3,7 +3,7 @@
 **Generic user**: the generic users is interested in monitoring the state of the hotellerie 
 in one or more nations
 
-**Administrator**: the administrator has the right to delete an hotel or an user from the db
+**Administrator**: the administrator has the rights to delete an hotel or an user from the db
 ## Functional requirements
 
 The system has to allow the users to carry out basic functions such as:

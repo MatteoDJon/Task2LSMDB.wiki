@@ -1,5 +1,3 @@
-Data modelisation
-
 The main and fundamental data requirement for our application is the registration of all the numeric ratings of the hotels obtainable by scraping both Booking and Tripadvisor pages.
 
 This data requirement is strongly related to the main goal of the applicative, that is the monitoring of the _hotellerie_ state in numerous nations in Europe, Italy included. The _hotellerie_ state is representable using various statistical and analytic means.

@@ -1,24 +1,23 @@
 ## Main actors
 
 **Generic user**: the generic users is interested in monitoring the state of the hotellerie 
-in one or more nation
+in one or more nations
 
-**Administrator**: the administrator has the right to add a new hotel, modify the fields
-of the ones yet present and delete old ones
-
+**Administrator**: the administrator has the right to delete an hotel or an user from the db
 ## Functional requirements
 
 The system has to allow the users to carry out basic functions such as:
 
 **(i)** to login
 
-**(ii)** to register
+**(ii)** to read the command list
 
-**(iii)** to specify a nations and receive analytics and statistics about the result of the research
+**(iii)** to read statistics about a city or a nation
 
-**(IVi)** to add a new hotel in the DB
+**(IVi)** to read analytics about a city or a nation
 
-**(Vi)** to delete an hotel present in the DB
+**(Vi)** to delete an hotel or an user present in the DB
 
-**(VIi)** modify one or more fields of an hotel in the DB
+**(VIi)** to read all the nations or the cities on a specified nation
 
+**(VIIi)** to search for an hotel and, if it's present in the db, read the associated basic informations and ratings

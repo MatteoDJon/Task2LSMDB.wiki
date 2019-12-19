@@ -1,4 +1,4 @@
-There are listed the steps of the final documentation of the workgroup 2 from the course of Large Scale and Multi-Structured Data Bases of the University of Pisa
+There are listed the steps of the final documentation of the workgroup 2 from the course of Large Scale and Multi-Structured Data Bases at the University of Pisa
 
 1.  [Application Overview](https://github.com/MatteoDJon/Task2LSMDB/wiki/Application-Overview)
 2. [Actors and Requirements](https://github.com/MatteoDJon/Task2LSMDB/wiki/Actors-and-Requirements)

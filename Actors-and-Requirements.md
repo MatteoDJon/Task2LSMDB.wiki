@@ -18,6 +18,4 @@ The system has to allow the users to carry out basic functions such as:
 
 **(Vi)** to delete an hotel or an user present in the DB
 
-**(VIi)** to read all the nations or the cities on a specified nation
-
-**(VIIi)** to look for an hotel and, if it's present in the db, read the associated basic information and ratings
+**(VIi)** to look for an hotel and, if it's present in the db, read the associated basic information and ratings

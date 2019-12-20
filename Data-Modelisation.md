@@ -7,4 +7,3 @@ Other than that, it is of interest to collect the last reviews on a hotel page. 
 - receiving a general idea of the lastest trends in the perceived quality of the hotel
 
 - being able to detect possible "troll" reviewers, that can then be deleted by the admin
-

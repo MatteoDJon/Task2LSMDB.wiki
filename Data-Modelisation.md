@@ -54,6 +54,15 @@ The reviewList, as the hotelList for the 'city' entity, is an attribute that con
 
 **Review**
 
+The 'review' hotel has the informations about a judgment done by a reviewer on an hotel.
+The attributes are the following:
+
+- MongoID
+- Text
+- Vote
+- Month
+- Year
+
 **Reviewer**
 
 The 'review' hotel contains the scraped information relative to a reviewer.

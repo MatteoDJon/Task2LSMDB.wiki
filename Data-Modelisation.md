@@ -41,10 +41,10 @@ The attributes are the following:
 
 - MongoID
 - Name
-- averageRating
 - Description 
-- serviceRating
+- averageRating
 - numberReview
+- serviceRating
 - cleanlinessRating
 - positionRating
 - reviewList
@@ -102,5 +102,20 @@ City Collection
 
 ```
 
+Hotel Collection
 
+```
 
+{
+   MongoID: 2356
+   Name: Hotel Parco Verde
+   Description: "Bellissimo hotel immerso nel verde"
+   numberReview: 21
+   averageRating: 6.0
+   serviceRating: 8.0
+   cleanlinessRating: 7.0
+   positionRating: 8.0
+   reviewList: [ 456,237,675]
+}
+
+```

@@ -67,4 +67,24 @@ The attributes are the following:
 
 All the num-X-Review are static fields because only one of the values will be updated only when a review is manually deleted from an administrator, and for that reason a run-time computation is not needed.
 
+**Collections** 
+
+Nation Collection
+
+```
+
+{
+   MongoID:1234
+   Name:Italia
+   positionStatistics: [ 5,4,7 ]
+   serviceStatistics: [ 3,5,8 ]
+   qualityPriceStatistics: [ 1,14,1 ]
+   cleanlinessStatistics: [ 2,2,10]
+   averageStatistics: [ 5,6,5 ]
+}
+
+```
+
+
+
 

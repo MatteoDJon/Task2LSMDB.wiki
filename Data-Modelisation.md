@@ -126,7 +126,7 @@ Hotel Collection
    serviceRating: 8.0
    cleanlinessRating: 7.0
    positionRating: 8.0
-   reviewList: [ 456,237,675 ]
+   reviewList: [ 456,237,...,675 ]
 }
 
 ```

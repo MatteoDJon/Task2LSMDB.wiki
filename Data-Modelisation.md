@@ -1,4 +1,5 @@
-![use case Diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/UML_Analysis_Classes.png)
+## Data Model
+![Analysis Classes Diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/UML_Analysis_Classes.png)
 
 The main entities, realized in the database, represent the classes depicted in the UML Analysis Classes.
 
@@ -78,11 +79,9 @@ The attributes are the following:
 
 All the num-X-Review are static fields because only one of the values will be updated only when a review is manually deleted from an administrator, and for that reason a run-time computation is not needed.
 
+## Data Implementations: Collections 
 
-
-**Collections** 
-
-Nation Collection
+**Nation Collection**
 
 ```
 
@@ -97,7 +96,7 @@ Nation Collection
 }
 
 ```
-City Collection
+**City Collection**
 
 ```
 
@@ -113,7 +112,7 @@ City Collection
 }
 
 ```
-Hotel Collection
+**Hotel Collection**
 
 ```
 
@@ -130,7 +129,7 @@ Hotel Collection
 }
 
 ```
-Review Collection
+**Review Collection**
 
 ```
 
@@ -143,7 +142,7 @@ Review Collection
 }
 
 ```
-Reviewer Collection
+**Reviewer Collection**
 
 ```
 

@@ -3,6 +3,7 @@
 The main entities, realized in the database, represent the classes depicted in the UML Analysis Classes.
 
 **Nation** 
+
 The 'nation' entity has all the statistics, each one expressed through an attribute, the user is interested in.
 In the project it is prefered to use, even if the attributes regarding the statistics can be computed run-time, static fields for optimisation reason, because we imagine that such fields will be update once in a while, when the scraper is executed with the goal of getting the new data to insert.
 The attributes are the following:

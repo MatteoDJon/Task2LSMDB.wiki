@@ -98,6 +98,7 @@ City Collection
    serviceStatistics: [ 1,1,4]
    positionStatistics: [ 0,1,5]
    hotelList: [ 2356,5678,7893,...,4356]
+}
 
 ```
 

@@ -54,7 +54,9 @@ The reviewList, as the hotelList for the 'city' entity, is an attribute that con
 
 **Review**
 
-The 'review' hotel contains the scraped information relative to a review on an hotel.
+**Reviewer**
+
+The 'review' hotel contains the scraped information relative to a reviewer.
 The attributes are the following:
 
 - MongoID
@@ -66,6 +68,8 @@ The attributes are the following:
 - numExcellentReview
 
 All the num-X-Review are static fields because only one of the values will be updated only when a review is manually deleted from an administrator, and for that reason a run-time computation is not needed.
+
+
 
 **Collections** 
 
@@ -84,7 +88,6 @@ Nation Collection
 }
 
 ```
-
 City Collection
 
 ```
@@ -101,7 +104,6 @@ City Collection
 }
 
 ```
-
 Hotel Collection
 
 ```
@@ -116,6 +118,34 @@ Hotel Collection
    cleanlinessRating: 7.0
    positionRating: 8.0
    reviewList: [ 456,237,675 ]
+}
+
+```
+Review Collection
+
+```
+
+{
+   MongoID: 456
+   Text: " Bella posizione, ma sporco"
+   Vote: 8.0
+   Month: dec
+   Year: 2018
+}
+
+```
+Reviewer Collection
+
+```
+
+{
+   MongoID: 4532
+   userName: GuidoGagl
+   numMediumReview: 3
+   numTerribleReview: 2
+   numPoorReview: 4  
+   numGoodReview: 3
+   numExcellentReview:1
 }
 
 ```

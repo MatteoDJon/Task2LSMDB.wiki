@@ -7,6 +7,7 @@ The 'nation' entity has all the statistics, each one expressed through an attrib
 In the project it is prefered to use, even if the attributes regarding the statistics can be computed run-time, static fields for optimisation reason, because we imagine that such fields will be update once in a while, when the scraper is executed with the goal of getting the new data to insert.
 The attributes are the following:
 
+- MongoID
 - Name
 - positionStatistics
 - serviceStatistics
@@ -16,7 +17,53 @@ The attributes are the following:
 
 **City**
 
-The 'city' entity, for the same reasons of the 'nation' entity, has as much static fields as the number of statistics the user is interested in reading.
+The 'city' entity, for the same reasons of the 'nation' entity, has as many static fields as the number of statistics the user is interested in reading.
 The attribute are the following:
+
+- MongoID
+- Name
+- qualityPriceStastics
+- averageStatistics
+- cleanlinessStatistics
+- serviceStatistics
+- positionStatistics
+- hotelList
+
+HotelList is an attribute whose value contains all the references to the 'hotel' entities whose city is the one in exam.
+
+
+**Hotel**
+
+The 'hotel' entity is the main entity of the application, which informations have been completly scraped from tripadvisor or booking. The data obtained have been, for each hotel, normalized ( for example, the ratings in tripadvisor vary from 0 to 5, while on booking from 0 to 10) and when needed, filled with predetermined values in the case of missing fields.
+In this case the data are strictly related to what it is insered in the db and no further computation is needed to be done.
+The attributes are the following:
+
+- MongoID
+- Name
+- averageRating
+- Description 
+- serviceRating
+- numberReview
+- cleanlinessRating
+- positionRating
+- reviewList
+
+In the application, an update of one of the ratings or the delete of an hotel will be managed, other than the needed operation on the db, with a consequential variation of the relative statistics on the city, and on cascade on the nation ( because as explained before both these entities possess only static fields).
+The reviewList, as the hotelList for the 'city' entity, is an attribute that contains all the references to the reviews for the hotel present in the db
+
+**Review**
+
+The 'review' hotel contains the scraped information relative to a review on an hotel.
+The attributes are the following:
+
+- MongoID
+- userName
+- numMediumReview
+- numTerribleReview
+- numPoorReview 
+- numGoodReview
+- numExcellentReview
+
+All the num-X-Review are static fields because only one of the values will be updated only when a review is manually deleted from an administrator, and for that reason a run-time computation is not needed.
 
 

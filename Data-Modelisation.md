@@ -14,3 +14,9 @@ The attributes are the following:
 - cleanlinessStatistics
 - averageStatistics
 
+**City**
+
+The 'city' entity, for the same reasons of the 'nation' entity, has as much static fields as the number of statistics the user is interested in reading.
+The attribute are the following:
+
+

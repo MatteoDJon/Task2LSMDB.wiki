@@ -96,6 +96,9 @@ All the num-X-Review are static fields because only one of the values will be up
 }
 
 ```
+
+As it can be noticed, all the statistics fields are vectors of three values. Each of the value represent the number of hotels included into a specific range of valutation ( for istances, the first value of an array corresponds to the number of hotel whose attribute rating is >=7, the second value to the the number of attribute rating between 7 and 4, and the third to the remaining)
+ 
 **City Collection**
 
 ```
@@ -112,6 +115,10 @@ All the num-X-Review are static fields because only one of the values will be up
 }
 
 ```
+
+For the same reason of the 'nation' collection the statistics fields are vector formed by three number( number of hotel with an "excellent" valutation, "average" valutation and "poor" valutation).
+The 1-N relationship between the 'city' and the 'hotel' has been implemented 
+
 **Hotel Collection**
 
 ```
@@ -129,6 +136,11 @@ All the num-X-Review are static fields because only one of the values will be up
 }
 
 ```
+
+In the hotel collection there aren't any vector field because each rating has a single value, the one scraped from tripadvisor or booking. 
+
+On the other hand, the 1-N relationship between the 'hotel' and the 'reviews' done on it has been implemented with the 'document references' model, implying that on the hotel side it is present a field "reviewList" containing all the MongoID of the reviews relative to the hotel
+
 **Review Collection**
 
 ```
@@ -142,6 +154,9 @@ All the num-X-Review are static fields because only one of the values will be up
 }
 
 ```
+
+The relationship 1-N between the 'hotel' and the 'review' has been implemented on the review side without any field. The reason behing the choice is the unidirectionality of the relationship: given that the 'vote' field or any other one present in the collection has no influence on any value in the 'hotel' collection, there isn't any interest in going back to the hotel on which the review is done.
+
 **Reviewer Collection**
 
 ```

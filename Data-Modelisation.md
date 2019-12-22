@@ -74,8 +74,8 @@ Nation Collection
 ```
 
 {
-   MongoID:1234
-   Name:Italia
+   MongoID: 1234
+   Name: Italia
    positionStatistics: [ 5,4,7 ]
    serviceStatistics: [ 3,5,8 ]
    qualityPriceStatistics: [ 1,14,1 ]
@@ -85,6 +85,21 @@ Nation Collection
 
 ```
 
+City Collection
+
+```
+
+{
+   MongoID: 3456
+   Name: Cagliari
+   qualityPriceStastics: [ 1,2,3]
+   averageStatistics: [ 3,2,1]
+   cleanlinessStatistics: [ 2,1,3]
+   serviceStatistics: [ 1,1,4]
+   positionStatistics: [ 0,1,5]
+   hotelList: [ 2356,5678,7893,...,4356]
+
+```
 
 
 

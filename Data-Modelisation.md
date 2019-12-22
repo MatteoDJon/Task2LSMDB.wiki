@@ -63,6 +63,7 @@ The attributes are the following:
 - Vote
 - Month
 - Year
+- HotelID
 
 **Reviewer**
 

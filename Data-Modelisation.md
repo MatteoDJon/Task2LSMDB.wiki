@@ -92,7 +92,7 @@ Nation Collection
    positionStatistics: [ 5,4,7 ]
    serviceStatistics: [ 3,5,8 ]
    qualityPriceStatistics: [ 1,14,1 ]
-   cleanlinessStatistics: [ 2,2,10]
+   cleanlinessStatistics: [ 2,2,10 ]
    averageStatistics: [ 5,6,5 ]
 }
 

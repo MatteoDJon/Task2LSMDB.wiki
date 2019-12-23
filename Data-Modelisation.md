@@ -29,10 +29,6 @@ The attribute are the following:
 - cleanlinessStatistics
 - serviceStatistics
 - positionStatistics
-- hotelList
-
-HotelList is an attribute whose value contains all the references to the 'hotel' entities whose city is the one in exam.
-
 
 **Hotel**
 
@@ -48,10 +44,8 @@ The attributes are the following:
 - serviceRating
 - cleanlinessRating
 - positionRating
-- reviewList
 
 In the application, an update of one of the ratings or the delete of an hotel will be managed, other than the needed operation on the db, with a consequential variation of the relative statistics on the city, and on cascade on the nation ( because as explained before both these entities possess only static fields).
-The reviewList, as the hotelList for the 'city' entity, is an attribute that contains all the references to the reviews for the hotel present in the db
 
 **Review**
 
@@ -86,7 +80,7 @@ All the num-X-Review are static fields because only one of the values will be up
 ```
 
 {
-   MongoID: 1234
+   _id: 1234
    Name: Italia
    positionStatistics: [ 5,4,7 ]
    serviceStatistics: [ 3,5,8 ]
@@ -97,14 +91,14 @@ All the num-X-Review are static fields because only one of the values will be up
 
 ```
 
-As it can be noticed, all the statistics fields are vectors of three values. Each of the value represent the number of hotels included into a specific range of valutation ( for istances, the first value of an array corresponds to the number of hotel whose attribute rating is >=7, the second value to the the number of attribute rating between 7 and 4, and the third to the remaining)
+As it can be noticed, all the statistics fields are vectors of three values. Each of the value represent the number of hotels included into a specific range of valutation ( for istances, the first value of an array corresponds to the number of hotel whose attribute rating is >=7, the second value to the the number of attribute rating between 7 and 4, and the third to the remaining).
  
 **City Collection**
 
 ```
 
 {
-   MongoID: 3456
+   _id: 3456
    Name: Cagliari
    qualityPriceStastics: [ 1,2,3 ]
    averageStatistics: [ 3,2,1 ]
@@ -117,14 +111,14 @@ As it can be noticed, all the statistics fields are vectors of three values. Eac
 ```
 
 For the same reason of the 'nation' collection the statistics fields are vector formed by three number( number of hotel with an "excellent" valutation, "average" valutation and "poor" valutation).
-The 1-N relationship between the 'city' and the 'hotel' has been implemented 
+The 1-N relationship between the 'city' and the 'hotel' has been implemented on the hotel side with the 'document references' model, so the hotelList is a field containing all the MongoID of the hotels present in the city.
 
 **Hotel Collection**
 
 ```
 
 {
-   MongoID: 2356
+   _id: 2356
    Name: Hotel Parco Verde
    Description: "Bellissimo hotel immerso nel verde"
    numberReview: 21
@@ -132,43 +126,49 @@ The 1-N relationship between the 'city' and the 'hotel' has been implemented
    serviceRating: 8.0
    cleanlinessRating: 7.0
    positionRating: 8.0
+   cityID: 3456
    reviewList: [ 456,237,...,675 ]
 }
 
 ```
 
 In the hotel collection there aren't any vector field because each rating has a single value, the one scraped from tripadvisor or booking. 
-
-On the other hand, the 1-N relationship between the 'hotel' and the 'reviews' done on it has been implemented with the 'document references' model, implying that on the hotel side it is present a field "reviewList" containing all the MongoID of the reviews relative to the hotel
+The relation 1-N with the 'city' is implemented on the 'hotel' colleciton with the cityID, a field containing the MongoID of the city where the hotel is situated.
+On the other hand, the 1-N relationship between the 'hotel' and the 'reviews  has still been implemented with the 'document references' model, implying that on the hotel side it is present a field "reviewList" containing all the MongoID of the reviews related to the hotel.
 
 **Review Collection**
 
 ```
 
 {
-   MongoID: 456
+   _id: 456
    Text: " Bella posizione, ma sporco"
    Vote: 8.0
    Month: dec
    Year: 2018
+   ReviewerID: 4532
 }
 
 ```
 
 The relationship 1-N between the 'hotel' and the 'review' has been implemented on the review side without any field. The reason behing the choice is the unidirectionality of the relationship: given that the 'vote' field or any other one present in the collection has no influence on any value in the 'hotel' collection, there isn't any interest in going back to the hotel on which the review is done.
+On the contrary, it has been decided to add the 'ReviwerID' to the 'review' collection so that, in the case the administrator is deleting one of the reviews, it can easily going back to the reviewer and then change, if needed, one of the num-X-Review.
 
 **Reviewer Collection**
 
 ```
 
 {
-   MongoID: 4532
+   _id: 4532
    userName: GuidoGagl
    numMediumReview: 3
    numTerribleReview: 2
    numPoorReview: 4  
    numGoodReview: 3
    numExcellentReview:1
+   ReviewList: [ 456,321 ]
 }
 
 ```
+
+The relationship 1-N with the 'review' has been implemented, always using the 'document references' model, with the field "ReviewList", containing all the MongoID of the reviews done by the reviewer. 

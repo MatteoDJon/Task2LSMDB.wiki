@@ -72,6 +72,7 @@ According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#s
 Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the collections Review and Hotel that store the shard-key information ( the City ones contains it yet ). For this reason the two collection became as shown above:
 
 **Hotel**
+
 ``
 {
    _id: 2356
@@ -89,6 +90,7 @@ Since that the **shard key evaluated for this project is the identifier of the "
 ``
 
 **Review**
+
 ``
 {
    _id: 456

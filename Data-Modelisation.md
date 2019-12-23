@@ -75,6 +75,8 @@ All the num-X-Review are static fields because only one of the values will be up
 
 ## Data Implementations: Collections 
 
+The data implementation has been done using the JSON format for all the collections.
+
 **Nation Collection**
 
 ```

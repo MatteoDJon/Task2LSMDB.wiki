@@ -107,5 +107,81 @@ Since that the **shard key evaluated for this project is the identifier of the "
 
 ## PyMongo Framework 
 
+PyMongo is a Python distribution containing tools for working with MongoDB. In our application it has been decided to use it to connect and interact with the database.
+
+On the client side, the interaction with the db has been totally masked by a middleware class that will provide to the application all the needed functions to execute every operation.
+In the same way, the middleware class will call the needed functions provided by the backend class, called "Connect", the one in charge of operatating directly on the db.
+
+First of all, the "Connect" class will create a connection to a mongos instance,that will act as a query router, directly in contact with the needed shard. As suggested by the best mongo practice, the connection between the query router and the mongo client istance will be opened at the beginning, stored into a variable, and then closed at the end.
+
+```
+def open_connection()
+
+	client = MongoClient('mongodb://localhost:27017/')
+```
+
+The backend class will also provide the needed function to execute the CRUD operations:
+
+**Insert Operation**
+
+```
+def insert(entity, *values)
+	db = client.test_database
+	data={}
+	index=0
+	if(entity=="Hotel"):
+		Attributes = hotelAttributes
+		collection = db.hotel
+	elif(entity=="Review"):
+		Attributes = reviewAttributes
+		collection = db.review
+	. . . .
+
+	for attribute in Attributes:
+		data[attribute]=values[index]
+		index+=1
+	json_data=json.dumps(data)
+	collection.insert_one(json_data)
+```
+	
+**Read Operation**
+
+```
+def read(entity, attribute, value)
+	db=client.test_database
+	if(entity=="Hotel"): 
+		objectToReturn=db.hotels.find_one({attribute:value})
+	elif(entity=="Reviewer"):
+		objectToReturn=db.review.find_one({attribute:value})
+
+	. . . . .
+
+	return objectToReturn
+```
+
+**Update Operation**
+
+```
+def update(entity,attribute,value)
+	db=client.test_database
+	if(entity=="Hotel"):
+		db.hotels.update_one({attribute:value})
+	elif(entity=="Reviewer"):
+		db.reviewer.update_one({attribute:value})
+
+	. . . . . . .
+```
+
+**Delete Operation**
+
+```
+def delete(entity,value)
+
+	db=client.test_database
+	if(entity=="Hotel"):
+		db.hotels.delete({"_id":ObjectId(value)}=
+	elif(entity=="Review"):
+		. . . . . ..
+```	
 
 

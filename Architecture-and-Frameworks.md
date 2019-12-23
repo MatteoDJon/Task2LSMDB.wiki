@@ -22,6 +22,8 @@ in the first ones is shown the structure's implementation of the database, expla
 ## MongoDB Database Implementation
 The database system is implemented by a cluster of shards everyone with replica-set. In the first part of this section is exploited the replica-set system and in the second one the shard method.
 
+Before starting with the database implementation it is important to notice that, following this [https://www.engineyard.com/blog/mongodb-best-practices](Best Practices), the mongoDB [journaling](https://docs.mongodb.com/manual/core/journaling/) method is turned on by default in order to to facilitate crash recovery and node durability.  
+
 ### Replica
 Replication provides redundancy and increases data availability. With multiple copies of data on different database servers, replication provides a level of fault tolerance against the loss of a single database server.
 

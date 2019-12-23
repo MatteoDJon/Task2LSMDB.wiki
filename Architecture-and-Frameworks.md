@@ -29,11 +29,17 @@ The are three kinds of members in a mongo replica-set: primary member, secondary
 
 According to the [Replica Set Deployment Architectures](https://docs.mongodb.com/manual/core/replica-set-architectures/) of the MongoDB documentation, it is important to provide to the replica-set an odd number of members, in order to guarantee the maximum fault tolerance with the same majority quorum.
 
-In order to provides the minimum recommended architecture for a replica set, in the application it is used the recommended ( in the MongoDB documentation ) [Three Member Replica Sets¶](https://docs.mongodb.com/manual/core/replica-set-architecture-three-members/) deployment pattern shown in the figure below. 
+In order to provides the minimum recommended architecture for a replica set, in the application it is used the recommended ( in the MongoDB documentation ) [Three Member Replica Sets](https://docs.mongodb.com/manual/core/replica-set-architecture-three-members/) deployment pattern shown in the figure below. 
 
 ![](https://docs.mongodb.com/manual/_images/replica-set-primary-with-two-secondaries.bakedsvg.svg)
 
+Finally, since the database is updated with new datas once in a while by the spider, and the clients only access the database for reading ( the admin-login would represents a rare exception in terms of frequency for the overall clients applications ), according to the Replica Sets Deployment Architectures documentation:
 
+`In a deployment with very high read traffic, you can improve read throughput by distributing reads to secondary members.`
+
+So, according to the [Read Preference](https://docs.mongodb.com/manual/core/read-preference/) documentation, the preference is setup on "[nearest](https://docs.mongodb.com/manual/reference/read-preference/#nearest)", because: in case that the spider is writing on the primary member, the traffic on the primary would be very high, so the nearest preference would select the secondary members, in other cases there is no reason why primary or secondary members are different for the client application.
+
+Note that this condition doesn't effort the consistency of the datas retrieved by clients: in case that the spider is writing, when clients query for datas, the data retrieved would not be the same on the primary. Since that it is a "once in a while" spider-inserting-routine, it is supposed that clients would not notice the difference.        
 
 ### Shard
 

@@ -80,7 +80,6 @@ The data implementation has been done using the JSON format for all the collecti
 **Nation Collection**
 
 ```
-
 {
    _id: 1234
    Name: Italia
@@ -90,7 +89,6 @@ The data implementation has been done using the JSON format for all the collecti
    cleanlinessStatistics: [ 2,2,10 ]
    averageStatistics: [ 5,6,5 ]
 }
-
 ```
 
 As it can be noticed, all the statistics fields are vectors of three values. Each of the value represent the number of hotels included into a specific range of valutation ( for istances, the first value of an array corresponds to the number of hotel whose attribute rating is >=7, the second value to the the number of attribute rating between 7 and 4, and the third to the remaining).
@@ -98,7 +96,6 @@ As it can be noticed, all the statistics fields are vectors of three values. Eac
 **City Collection**
 
 ```
-
 {
    _id: 3456
    NationID: 1234
@@ -110,7 +107,6 @@ As it can be noticed, all the statistics fields are vectors of three values. Eac
    positionStatistics: [ 0,1,5 ]
    hotelList: [ 2356,5678,7893,...,4356 ]
 }
-
 ```
 
 For the same reason of the 'nation' collection the statistics fields are vector formed by three number( number of hotel with an "excellent" valutation, "average" valutation and "poor" valutation).
@@ -119,7 +115,6 @@ The 1-N relationship between the 'city' and the 'hotel' has been implemented on 
 **Hotel Collection**
 
 ```
-
 {
    _id: 2356
    Name: Hotel Parco Verde
@@ -132,7 +127,6 @@ The 1-N relationship between the 'city' and the 'hotel' has been implemented on 
    cityID: 3456
    reviewList: [ 456,237,...,675 ]
 }
-
 ```
 
 In the hotel collection there aren't any vector field because each rating has a single value, the one scraped from tripadvisor or booking. 
@@ -142,7 +136,6 @@ On the other hand, the 1-N relationship between the 'hotel' and the 'reviews  ha
 **Review Collection**
 
 ```
-
 {
    _id: 456
    Text: " Bella posizione, ma sporco"
@@ -151,7 +144,6 @@ On the other hand, the 1-N relationship between the 'hotel' and the 'reviews  ha
    Year: 2018
    ReviewerID: 4532
 }
-
 ```
 
 The relationship 1-N between the 'hotel' and the 'review' has been implemented on the review side without any field. The reason behing the choice is the unidirectionality of the relationship: given that the 'vote' field or any other one present in the collection has no influence on any value in the 'hotel' collection, there isn't any interest in going back to the hotel on which the review is done.
@@ -160,7 +152,6 @@ On the contrary, it has been decided to add the 'ReviwerID' to the 'review' coll
 **Reviewer Collection**
 
 ```
-
 {
    _id: 4532
    userName: GuidoGagl
@@ -171,7 +162,6 @@ On the contrary, it has been decided to add the 'ReviwerID' to the 'review' coll
    numExcellentReview:1
    ReviewList: [ 456,321 ]
 }
-
 ```
 
 The relationship 1-N with the 'review' has been implemented, always using the 'document references' model, with the field "ReviewList", containing all the MongoID of the reviews done by the reviewer. 

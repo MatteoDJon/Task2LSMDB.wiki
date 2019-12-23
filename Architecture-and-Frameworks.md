@@ -24,7 +24,7 @@ The database system is implemented by a cluster of shards everyone with replica-
 
 Before starting with the database implementation it is important to notice that, following this [Best Practices](https://www.engineyard.com/blog/mongodb-best-practices), the mongoDB [journaling](https://docs.mongodb.com/manual/core/journaling/) method is turned on by default in order to to facilitate crash recovery and node durability.  
 
-### Replica
+### Replication
 Replication provides redundancy and increases data availability. With multiple copies of data on different database servers, replication provides a level of fault tolerance against the loss of a single database server.
 
 The are three kinds of members in a mongo replica-set: primary member, secondary member and arbiter. The primary member is the one that accept the writes operation from the clients, the secondary replicates the datas from the primary and the arbiter does not store datas, but it partecipates only on the voting routine that starts when the primary goes down. 
@@ -43,7 +43,29 @@ So, according to the [Read Preference](https://docs.mongodb.com/manual/core/read
 
 Note that this condition doesn't effort the consistency of the datas retrieved by clients: in case that the spider is writing, when clients query for datas, the data retrieved would not be the same on the primary, because MongoDB provides an [Asynchronous Replication](https://docs.mongodb.com/manual/replication/#asynchronous-replication). Since that it is a "once in a while" spider-inserting-routine, it is supposed that clients would not notice the difference.        
 
-### Shard
+### Sharding
+Sharding is a method for distributing data across multiple machines. A MongoDB sharded cluster consists of the following members:
+* shard: Each shard contains a subset of the sharded data. Each shard can be deployed as a replica set.
+* mongos: The mongos acts as a query router, providing an interface between client applications and the sharded cluster.
+* config servers: Config servers store metadata and configuration settings for the cluster. 
+
+First of all it is needed to choose which collections the database needs to shard and after that what could be the sharded-key.
+
+#### Shard-Key
+The most important collections in the database in terms data's dimension are the "Hotel" and the "Review" ones.
+
+For this reason it would be important to shard datas from this two collections. One possibile criteria to divide datas in shards would be represent on the **Nation** field of the collection "Hotel", since that both tripadvisor.com and booking.com provide datas equally distributed from nations.  
+
+Since that this two collection ( Hotel and Review ) are strongly correlated, it is important to ensure that both of them would be stored in the same shard, in order to provide a balanced cluster.  
+
+Following this reason even the City collection would be equally distributed through nations and it is, obviously, strongly correlated with nation to which it belongs. 
+
+So at the end, **it is possibile to shard datas using the shard-key "Nation"** providing all the collections listed above with the identifier of the Nation which they belong.
+
+So at the end the system will provides a primary shard, in which there are stored all the collection not sharded ( Nation and Reviewer ) and a part of the collections sharded by nation and on the other cluster-nodes the sharded datas spread by nation of the collections Hotel, Review and City. 
+
+![](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/soft_arch3.png)
+
 
 ## PyMongo Framework 
 

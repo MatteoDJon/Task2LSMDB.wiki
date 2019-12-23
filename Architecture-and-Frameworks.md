@@ -58,7 +58,7 @@ For this reason it would be important to shard datas from this two collections. 
 
 Since that this two collection ( Hotel and Review ) are strongly correlated, it is important to ensure that both of them would be stored in the same shard, in order to provide a balanced cluster.  
 
-Following this reason even the City collection would be equally distributed through nations and it is, obviously, strongly correlated with nation to which it belongs. 
+Following this reasoning even the City collection would be equally distributed through nations and it is, obviously, strongly correlated with nation to which it belongs. 
 
 So at the end, **it is possibile to shard datas using the shard-key "Nation"** providing all the collections listed above with the identifier of the Nation which they belong.
 

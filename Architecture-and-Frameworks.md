@@ -70,6 +70,7 @@ So at the end the system will provides a primary shard, in which there are store
 According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#sharding-strategy) it is necessary to choose a shard strategy from which are offered by mongo.
 
 Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the collections Review and Hotel that store the shard-key information ( the City ones contains it yet ). For this reason the two collection became as shown above:
+
 **Hotel**
 ``
 {
@@ -86,6 +87,7 @@ Since that the **shard key evaluated for this project is the identifier of the "
    reviewList: [ 456,237,...,675 ]
 }
 ``
+
 **Review**
 ``
 {

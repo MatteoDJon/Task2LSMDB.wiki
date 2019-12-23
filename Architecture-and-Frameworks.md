@@ -179,7 +179,7 @@ def delete(entity,value)
 
 	db=client.test_database
 	if(entity=="Hotel"):
-		db.hotels.delete({"_id":ObjectId(value)}=
+		db.hotels.delete({"_id":ObjectId(value)}
 	elif(entity=="Review"):
 		. . . . . ..
 ```	

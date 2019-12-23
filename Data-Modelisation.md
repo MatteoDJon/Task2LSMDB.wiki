@@ -101,6 +101,7 @@ As it can be noticed, all the statistics fields are vectors of three values. Eac
 
 {
    _id: 3456
+   NationID: 1234
    Name: Cagliari
    qualityPriceStastics: [ 1,2,3 ]
    averageStatistics: [ 3,2,1 ]

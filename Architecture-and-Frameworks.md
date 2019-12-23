@@ -39,7 +39,7 @@ Finally, since the database is updated with new datas once in a while by the spi
 
 So, according to the [Read Preference](https://docs.mongodb.com/manual/core/read-preference/) documentation, the preference is setup on "[nearest](https://docs.mongodb.com/manual/reference/read-preference/#nearest)", because: in case that the spider is writing on the primary member, the traffic on the primary would be very high, so the nearest preference would select the secondary members, in other cases there is no reason why primary or secondary members are different for the client application.
 
-Note that this condition doesn't effort the consistency of the datas retrieved by clients: in case that the spider is writing, when clients query for datas, the data retrieved would not be the same on the primary. Since that it is a "once in a while" spider-inserting-routine, it is supposed that clients would not notice the difference.        
+Note that this condition doesn't effort the consistency of the datas retrieved by clients: in case that the spider is writing, when clients query for datas, the data retrieved would not be the same on the primary, because MongoDB provides an [Asynchronous Replication](https://docs.mongodb.com/manual/replication/#asynchronous-replication). Since that it is a "once in a while" spider-inserting-routine, it is supposed that clients would not notice the difference.        
 
 ### Shard
 

@@ -73,7 +73,7 @@ Since that the **shard key evaluated for this project is the identifier of the "
 
 **Hotel**
 
-``
+```
 {
    _id: 2356
    Name: Hotel Parco Verde
@@ -87,11 +87,11 @@ Since that the **shard key evaluated for this project is the identifier of the "
    nationID: 2457564 ## the key shard
    reviewList: [ 456,237,...,675 ]
 }
-``
+```
 
 **Review**
 
-``
+```
 {
    _id: 456
    nationID: 2457564 ## the key shard
@@ -101,7 +101,7 @@ Since that the **shard key evaluated for this project is the identifier of the "
    Year: 2018
    ReviewerID: 4532
 }
-``
+```
 
 
 

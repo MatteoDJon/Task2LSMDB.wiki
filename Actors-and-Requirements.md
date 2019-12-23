@@ -19,3 +19,9 @@ The system has to allow the users to carry out basic functions such as:
 **(Vi)** to delete an hotel or an user present in the DB
 
 **(VIi)** to look for an hotel and, if it's present in the db, read the associated basic information and ratings
+
+## Non Functional requirements
+
+The system has to allow : 
+
+**(i)** to the spider to insert new scraped data  into the mongoDB

@@ -66,6 +66,40 @@ So at the end the system will provides a primary shard, in which there are store
 
 ![](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/soft_arch3.png)
 
+#### Sharding Strategy
+According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#sharding-strategy) it is necessary to choose a shard strategy from which are offered by mongo.
+
+Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the collections Review and Hotel that store the shard-key information ( the City ones contains it yet ). For this reason the two collection became as shown above:
+**Hotel**
+``
+{
+   _id: 2356
+   Name: Hotel Parco Verde
+   Description: "Bellissimo hotel immerso nel verde"
+   numberReview: 21
+   averageRating: 6.0
+   serviceRating: 8.0
+   cleanlinessRating: 7.0
+   positionRating: 8.0
+   cityID: 3456
+   nationID: 2457564 ## the key shard
+   reviewList: [ 456,237,...,675 ]
+}
+``
+**Review**
+``
+{
+   _id: 456
+   nationID: 2457564 ## the key shard
+   Text: " Bella posizione, ma sporco"
+   Vote: 8.0
+   Month: dec
+   Year: 2018
+   ReviewerID: 4532
+}
+``
+
+
 
 ## PyMongo Framework 
 

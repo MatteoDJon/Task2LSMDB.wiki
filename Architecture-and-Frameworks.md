@@ -140,8 +140,7 @@ def insert(entity, *values)
 	for attribute in Attributes:
 		data[attribute]=values[index]
 		index+=1
-	json_data=json.dumps(data)
-	collection.insert_one(json_data)
+	collection.insert_one(data)
 ```
 	
 **Read Operation**

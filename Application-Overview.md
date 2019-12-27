@@ -19,6 +19,6 @@ When asking for analytics the system will show the average rating vote from the 
 At the end, the list of the hotels, with their attributes, from which statistics and analytics are made from is shown to the user.
 
 If the user is an administrator, it can confirm its identity by logging in with its credentials. From this point the admin will be able to execute various operations not executable by common users such as:
-* Delete an hotel: the admin may need to delete an hotel not existing anymore in the real life
+* Delete an hotel: the admin may need to delete an hotel that is no longer in business
 * Browse reviewers: the admin may want to delete from the database possible "troll users", not so uncommon to be found in site like Tripadvisor and Booking. With such goal in mind, the first thing to do is to read a list of all the reviewers 
 * Find reviewer: the admin can search for a specific user, suspected to be a "troll". If the nickname is found in the database, all its reviews will be shown, and then the administrator can confirm or erase the suspect by conducting a personal analysis based on the votes and the texts of the reviews the reviewer has submitted.

@@ -54,7 +54,7 @@ First of all it is needed to choose which collections the database needs to shar
 #### Shard-Key
 The most important collections in the database in terms data's dimension are the "Hotel" and the "Review" ones.
 
-For this reason it would be important to shard datas from this two collections. One possibile criteria to divide datas in shards would be represent on the **Nation** field of the collection "Hotel", since that both tripadvisor.com and booking.com provide datas equally distributed from nations.  
+For this reason it would be important to shard datas from this two collections. One possibile criteria to divide datas in shards would be represented by the **Nation** propriety of the collection "Hotel", that could be derived from its field **City**, since that both tripadvisor.com and booking.com provide datas equally distributed from nations.  
 
 Since that this two collection ( Hotel and Review ) are strongly correlated, it is important to ensure that both of them would be stored in the same shard, in order to provide a balanced cluster.  
 

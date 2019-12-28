@@ -164,9 +164,9 @@ def read(entity, attribute, value)
 def update(entity,attribute,value)
 	db=client.test_database
 	if(entity=="Hotel"):
-		db.hotels.update_one({attribute:value})
+		db.hotels.update_one({"_id":ObjectID(value)},{attribute:newValue})
 	elif(entity=="Reviewer"):
-		db.reviewer.update_one({attribute:value})
+		db.reviewer.update_one({"_id":ObjectID(value)},{attribute:Value})
 
 	. . . . . . .
 ```

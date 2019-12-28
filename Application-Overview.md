@@ -9,7 +9,7 @@ Specifically when asking for statistics the system will show the number of hotel
 The attributes considered in the statistics are:
 
 *  Position
-*  Clealiness
+*  Cleanliness
 *  Quality / Price
 *  Service
 *  Average Vote

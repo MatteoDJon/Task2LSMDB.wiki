@@ -4,9 +4,9 @@
 
 On a top level point of view, the application is structured as a one-server multi-client system. The server-side of the application is implemented by a mongodb Database and client-side by an user-application written in Python.
 
-At the back-end of the system there is a spider-application, written in Python, which aims to periodically scrape two sites (booking.com and tripadvisor.com) and update, with the informations downloaded by them, the mongodb database.
+At the back-end of the system there is a spider-application, written in Python, which aims to periodically scrape two sites (booking.com and tripadvisor.com) and update, with the informations downloaded from them, the mongodb database.
 
-The client-server paradigma, used in this system, hides to the client part of the application the structure of the server-side, implemented by mongo. The framework that the client uses to interact with mongos is PyMongo ( python 3.7 ) and the overall database is implemented by a cluster of mongo-shards. 
+The client-server paradigma, used in this system, hides, to the client part of the application, the structure of the server-side, implemented by mongo. The framework that the client uses to interact with mongos is PyMongo ( python 3.7 ) and the overall database is implemented by a cluster of mongo-shards. 
 
 The overall schema of the application is shown in the figure below.
 
@@ -17,10 +17,10 @@ The structure of this document consists in two part:
 * MongoDB Database Implementation
 * PyMongo Framework
 
-in the first ones is shown the structure's implementation of the database, explaining the shards and replica system adopted, moreover it is shown even the key-system used in this application on mongoDB; in the last ones it is illustrated the PyMongo library from python 3.7 that consist on a driver to interact with mongos.
+In the first one is shown the structure's implementation of the database, explaining the shards and replica system adopted, moreover it is shown even the key-system used in this application on mongoDB; in the last one it is illustrated the PyMongo library from python 3.7 that consists on a driver to interact with mongos.
 
 ## MongoDB Database Implementation
-The database system is implemented by a cluster of shards everyone with replica-set. In the first part of this section is exploited the replica-set system and in the second one the shard method.
+The database system is implemented by a cluster of shards everyone with their own replica-set. In the first part of this section is explained the replica-set system and in the second one the shard method.
 
 Before starting with the database implementation it is important to notice that, following this [Best Practices](https://www.engineyard.com/blog/mongodb-best-practices), the mongoDB [journaling](https://docs.mongodb.com/manual/core/journaling/) method is turned on by default in order to to facilitate crash recovery and node durability.  
 
@@ -35,13 +35,13 @@ In order to provides the minimum recommended architecture for a replica set, in 
 
 ![](https://docs.mongodb.com/manual/_images/replica-set-primary-with-two-secondaries.bakedsvg.svg)
 
-Finally, since the database is updated with new datas once in a while by the spider, and the clients only access the database for reading ( the admin-login would represents a rare exception in terms of frequency for the overall clients applications ), according to the Replica Sets Deployment Architectures documentation:
+Finally, since the database is updated with new datas once in a while by the spider, and the clients only access the database for reading ( the admin-login represents a rare exception in terms of frequency for the overall clients applications ), according to the Replica Sets Deployment Architectures documentation:
 
 > In a deployment with very high read traffic, you can improve read throughput by distributing reads to secondary members.
 
 So, according to the [Read Preference](https://docs.mongodb.com/manual/core/read-preference/) documentation, the preference is setup on "[nearest](https://docs.mongodb.com/manual/reference/read-preference/#nearest)", because: in case that the spider is writing on the primary member, the traffic on the primary would be very high, so the nearest preference would select the secondary members, in other cases there is no reason why primary or secondary members are different for the client application.
 
-Note that this condition doesn't effort the consistency of the datas retrieved by clients: in case that the spider is writing, when clients query for datas, the data retrieved would not be the same on the primary, because MongoDB provides an [Asynchronous Replication](https://docs.mongodb.com/manual/replication/#asynchronous-replication). Since that it is a "once in a while" spider-inserting-routine, it is supposed that clients would not notice the difference.        
+Note that this condition influences the consistency of the datas retrieved by clients: in case that the spider is writing, when clients query for datas, the data retrieved would not be the same on the primary, because MongoDB provides an [Asynchronous Replication](https://docs.mongodb.com/manual/replication/#asynchronous-replication). Since that it is a "once in a while" spider-inserting-routine, it is supposed that clients would not notice the difference.        
 
 ### Sharding
 Sharding is a method for distributing data across multiple machines. A MongoDB sharded cluster consists of the following members:
@@ -49,10 +49,10 @@ Sharding is a method for distributing data across multiple machines. A MongoDB s
 * mongos: The mongos acts as a query router, providing an interface between client applications and the sharded cluster.
 * config servers: Config servers store metadata and configuration settings for the cluster. 
 
-First of all it is needed to choose which collections the database needs to shard and after that what could be the sharded-key.
+First of all it is needed to choose which collections the database need to shard and after that what could be the sharded-key.
 
 #### Shard-Key
-The most important collections in the database in terms data's dimension are the "Hotel" and the "Review" ones.
+The most important collections in the database in terms of data dimension are the "Hotel" and the "Review" ones.
 
 For this reason it would be important to shard datas from this two collections. One possibile criteria to divide datas in shards would be represented by the **Nation** propriety of the collection "Hotel", that could be derived from its field **City**, since that both tripadvisor.com and booking.com provide datas equally distributed from nations.  
 

@@ -190,8 +190,8 @@ This can be achieved using _count()_ method:
  def make_statistic(self, chosen, place, type):
         db = self.client.test_database
         coll=db.hotels
-        numPos=db.hotels.count({ "$and":[{chosen: {"$gt": 7}},{type:place}] } )
-        numNeg=db.hotels.count({ "$and":[{chosen: {"$lt": 4}},{type:place}] } )
+        numPos=db.hotels.count({ "$and":[{chosen: {"$gt": 6}},{type:place}] } )
+        numNeg=db.hotels.count({ "$and":[{chosen: {"$lt": 5}},{type:place}] } )
         numMed= db.hotels.count({type:place})-(numPos+numNeg)
 ```
 

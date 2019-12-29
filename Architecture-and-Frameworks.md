@@ -62,12 +62,12 @@ Following this reasoning even the City collection would be equally distributed t
 
 So at the end, **it is possibile to shard datas using the shard-key "Nation"** providing all the collections listed above with the identifier of the Nation which they belong.
 
-So at the end the system will provides a primary shard, in which there are stored all the collection not sharded ( Nation and Reviewer ) and a part of the collections sharded by nation and on the other cluster-nodes the sharded datas spread by nation of the collections Hotel, Review and City. 
+The system will provides a primary shard, in which there are stored all the collection not sharded ( Nation and Reviewer ) and a part of the collections sharded by nation, and on the other cluster-nodes the sharded datas spread by nation,namely the collections Hotel, Review and City. 
 
 ![](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/soft_arch3.png)
 
 #### Sharding Strategy
-According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#sharding-strategy) it is necessary to choose a shard strategy from which are offered by mongo.
+According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#sharding-strategy) it is necessary to choose a shard strategy among those offered by mongo.
 
 Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the collections Review and Hotel that store the shard-key information ( the City ones contains it yet ). For this reason the two collection became as shown above:
 

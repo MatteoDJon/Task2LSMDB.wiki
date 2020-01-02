@@ -4,8 +4,10 @@ HotelMonitoring is an application that allows user to monitor the _hotellerie_ s
 When the application is launched, a list of all the commands available is immediately shown.
 
 A "common" user can request to read the statistics or analytics of a nation or a city that can be specified. 
+
 Statics and analytics refer to the rating of group of hotels, selected by nation or city, expressed by reviewers on TripAdvisor or Booking.
-Specifically when asking for statistics the system will show the number of hotels which specific rating of an attribute is included in 3 ranges: Positive, Medium and Negative. 
+
+Specifically when asking for **statistics** the system will show **the number of hotels which specific rating of an attribute is included in 3 ranges: Positive, Medium and Negative**. 
 The attributes considered in the statistics are:
 
 *  Position
@@ -14,7 +16,7 @@ The attributes considered in the statistics are:
 *  Service
 *  Average Vote
 
-When asking for analytics the system will show the average rating vote from the reviews month by month of the current year and also a scoreboard from the most appreciated to the less one hotel attributes of the city or the nation selected. 
+When asking for **analytics** the system will show **the average rating vote from the reviews month by month of the current year and also a scoreboard from the most appreciated to the less one hotel attributes of the city or the nation selected**. 
 
 At the end, the list of the hotels, with their attributes, from which statistics and analytics are made from is shown to the user.
 

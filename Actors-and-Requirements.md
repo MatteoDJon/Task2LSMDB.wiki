@@ -38,6 +38,6 @@ to search for a reviewer and, if it's present in the system, to read its reviews
 * to calculate the analytics for a desired city or nation. 
 
 ## Non Functional requirements
-* High availability of the datas,thanks to replicas, in order to allow the user to use the application every moment it wants
+* High availability of the datas in order to allow the user to use the application every moment it wants
 * Low response time when asking for analytics or statistics to make the application more interactive
 * Updated datas in the db

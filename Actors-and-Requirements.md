@@ -8,24 +8,34 @@ in one or more nations. The state of the hotellerie is described by statistics a
 
 **Spider:** the spider is a user who scrapes the informations stored by tripdadvisor.com and booking.com about the hotellerie and their reviewers from same nations and insert them in the application database. 
 
-
 ## Functional requirements
-The system has to allow the users to carry out basic functions such as:
+### Functional user requirements
+Following the functional requirements divided by user
 
-**(i)** to login
+#### Generic User
+* to read the command list
+* to read statistics about a city or a nation
+* to read analytics about a city or a nation
+* to search for an hotel and, if it's present in the system, to read the associated basic information, such as nation, city, address, description and ratings and to read all the reviews done for this hotel. 
+to search for a reviewer and, if it's present in the system, to read its reviews.
 
-**(ii)** to read the command list
+#### Administrator User
+* to login
+* to perform the same operation that a **Common User** can does.
+* to delete an hotel
+* to delete a review
+* to delete a reviewer and all of its reviews associated
+* to delete a city and all of its hotel associated
+* to delete a nation and all of its hotel and city associated 
 
-**(iii)** to read statistics about a city or a nation
+#### Spider User
+* to scrape the interesting datas from tripadvisor.com and booking.com
+* to login
+* to insert the new scraped data in the system
 
-**(IVi)** to read analytics about a city or a nation
-
-**(Vi)** to delete an hotel or an user present in the DB
-
-**(VIi)** to look for an hotel and, if it's present in the db, read the associated basic information and ratings
+### Functional System requirements
+* to calculate the statistics for a desired city or nation.
+* to calculate the analytics for a desired city or nation. 
 
 ## Non Functional requirements
-
-The system has to allow : 
-
-**(i)** to the spider to insert new scraped data  into the mongoDB
+* high availability of the datas in order 

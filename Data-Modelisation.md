@@ -117,7 +117,7 @@ Campo Hotels:
 
 campo reviews con :
 - tutti i dati delle reviews per quando cerco un reviewer e ne leggo tutte le reviews anche(embedded per evitare di accedere due volte)
-- con hotelID dentro che può essere utile quando faccio la delete del reviewer per levare le review associate al reviewer anche dal hotel document relativo
+- con hotelID dentro che può essere utile quando faccio la delete del reviewer per levare le reviews associate al reviewer anche dal hotel document relativo
 
 
 

@@ -1,4 +1,5 @@
-![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/useCaseTask2.png)
+![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_generic_user.png)
+![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_use_case_admin.png)
 
 (click on this link if interested in a better view of the image https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/useCaseTask2.png)
 

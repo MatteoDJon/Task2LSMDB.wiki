@@ -9,18 +9,18 @@ The entities represented in the UML Analysis Classes has been translated into th
 
 The attributes in the 'hotel' will then be the following
 
--MongoID
--Name
--Description
--averageRating
--numberReview
--cleanlinessRating
--serviceRating
--positionRating
--qualityPriceRating
--Nation
--City
--Reviews
+- MongoID
+- Name
+ -Description
+- averageRating
+- numberReview
+- cleanlinessRating
+- serviceRating
+- positionRating
+- qualityPriceRating
+- Nation
+- City
+- Reviews
 
 Data Implementations:Collection
 

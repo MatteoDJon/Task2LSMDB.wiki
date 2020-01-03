@@ -24,7 +24,61 @@ The attributes in the 'hotel' will then be the following
 
 ## Data Implementations:Collection
 
-The data implementation has been done using the JSON format for the 'hotel' collection
+The data implementation has been done using the JSON format
+
+**Nation Collection**
+
+Caso d'uso:
+
+-collection nation per quando voglio sapere tutte le nazioni->quindi il nome
+- cities: campo cityName per quando dalla nazione,voglio conoscere tutte le città che ci sono
+          campo cityID per quando scelgo una città,posso direttamente accedere al suo document
+
+```
+{
+   id: 2333
+   Name: Italia
+   Cities: [
+		{
+			cityName:"Napoli"
+                        cityID:123
+		},
+		
+		{	
+			cityName:"Genova"
+			cityID:456
+		}
+	     ]
+}
+```
+ 
+**City Collection**
+
+Hotels: -campo hotelName per quando una volta scelta la città,voglio far vedere i nomi
+        - campo hotelLink per accedere ai document degli hotel su cui fare le statistiche
+
+```
+{
+   id: 123
+   Name: Napoli
+   Hotels: [
+		{
+			hotelName:"Napoli"
+                        hotelID:123
+		},
+		
+		{	
+			hotelName:"Genova"
+			hotelID:456
+		}
+	     ]
+}
+```
+
+**Hotel Collection**
+
+-campo reviews: embedded dentro hotel collection perchè così evitiamo di nuovo di accedere a mongo (come si farebbe con 
+                document linking) nel caso d'uso in cui voglio cercare un hotel con la find
 
 ```
 {
@@ -37,7 +91,7 @@ The data implementation has been done using the JSON format for the 'hotel' coll
    cleanlinessRating: 7.0
    positionRating: 8.0
    nation:"Italia"
-   city: "Cagliari"
+   city: "Napoli"
    reviews: [
 		{
 			reviewer:"GuidoGagl"
@@ -57,3 +111,40 @@ The data implementation has been done using the JSON format for the 'hotel' coll
 	     ]
 }
 ```
+
+**Reviewer Collection**
+
+campo reviews con -tutti i dati delle reviews per quando cerco un reviewer e ne leggo tutte le reviews anche(embedded per 
+                   evitare di accedere due volte)
+                  - con hotelID dentro che può essere utile quando faccio la delete del reviewer per levare le review 
+                    associate al reviewer anche dal hotel document relativo
+
+
+
+```
+{
+   id: 2356
+   Name: GuidoGagl
+   reviews: [
+		{
+                        HotelName: Hotel Parco Verde
+                        HotelID: 2356
+			Text: " Bella posizione, ma sporco"
+   			Vote: 8.0
+   			Month: 'dec'
+   			Year: 2018
+                        
+		},
+		
+		{	
+			HotelName: Hotel Gergogli
+                        HotelID:2343
+			Text: " Così così"
+   			Vote: 7.0
+   			Month: 'set'
+   			Year: 2018
+		}
+	     ]
+}
+```
+

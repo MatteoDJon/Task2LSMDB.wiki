@@ -30,7 +30,7 @@ The data implementation has been done using the JSON format
 
 Caso d'uso:
 
--collection nation per quando voglio sapere tutte le nazioni->quindi il nome
+- collection nation per quando voglio sapere tutte le nazioni->quindi il nome
 - cities: campo cityName per quando dalla nazione,voglio conoscere tutte le città che ci sono
           campo cityID per quando scelgo una città,posso direttamente accedere al suo document
 
@@ -54,7 +54,7 @@ Caso d'uso:
  
 **City Collection**
 
-Hotels: -campo hotelName per quando una volta scelta la città,voglio far vedere i nomi
+Hotels: - campo hotelName per quando una volta scelta la città,voglio far vedere i nomi
         - campo hotelLink per accedere ai document degli hotel su cui fare le statistiche
 
 ```
@@ -77,7 +77,7 @@ Hotels: -campo hotelName per quando una volta scelta la città,voglio far vedere
 
 **Hotel Collection**
 
--campo reviews: embedded dentro hotel collection perchè così evitiamo di nuovo di accedere a mongo (come si farebbe con 
+- campo reviews: embedded dentro hotel collection perchè così evitiamo di nuovo di accedere a mongo (come si farebbe con 
                 document linking) nel caso d'uso in cui voglio cercare un hotel con la find
 
 ```
@@ -114,7 +114,7 @@ Hotels: -campo hotelName per quando una volta scelta la città,voglio far vedere
 
 **Reviewer Collection**
 
-campo reviews con -tutti i dati delle reviews per quando cerco un reviewer e ne leggo tutte le reviews anche(embedded per 
+campo reviews con - tutti i dati delle reviews per quando cerco un reviewer e ne leggo tutte le reviews anche(embedded per 
                    evitare di accedere due volte)
                   - con hotelID dentro che può essere utile quando faccio la delete del reviewer per levare le review 
                     associate al reviewer anche dal hotel document relativo

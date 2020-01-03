@@ -25,6 +25,8 @@ The operations permitted to the Generic User are:
 
 ## UML Diagram of Use Case of the Administrator
 ![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_use_case_admin.png)
+**Note:** In the diagram the **View** charts refer to the ones in the Generic User diagram.
+
 The administrator user has the right to delete every entity in the system and to handle the users ( administrator and spider ) informations, since that the system allows him to perform this operations:
 
 1. **Login/Logout**: the admin can confirm its identity by logging in with his credentials, namely username and password. The system allows also the admin to perform a Logout operation.

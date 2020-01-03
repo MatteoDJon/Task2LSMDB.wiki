@@ -40,4 +40,4 @@ to search for a reviewer and, if it's present in the system, to read its reviews
 ## Non Functional requirements
 * High availability of the datas in order to allow the user to use the application every moment it wants
 * Low response time when asking for analytics or statistics to make the application more interactive
-* Updated datas in the db
+* A certain level-of consistency of the datas stored in order to show to users usually the newer datas

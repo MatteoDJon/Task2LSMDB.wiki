@@ -24,7 +24,7 @@ The attributes in the 'hotel' will then be the following
 
 ## Data Implementations:Collection
 
-the data implementation has been done using the JSON format for the colleciton
+The data implementation has been done using the JSON format for the colleciton
 
 {
    

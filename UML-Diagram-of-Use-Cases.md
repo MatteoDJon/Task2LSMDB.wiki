@@ -25,7 +25,7 @@ The operations permitted to the Generic User are:
 
 ## UML Diagram of Use Case of the Administrator
 ![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_use_case_admin.png)
-The administrator user has the right to delete every entity in the system, since that the system allows him to perform this operations:
+The administrator user has the right to delete every entity in the system and to handle the users ( administrator and spider ) informations, since that the system allows him to perform this operations:
 
 1. **Login/Logout**: the admin can confirm its identity by logging in with his credentials, namely username and password. The system allows also the admin to perform a Logout operation.
 
@@ -38,6 +38,8 @@ The administrator user has the right to delete every entity in the system, since
 5. **Delete Reviewer**: the admin can delete a Reviewer from the system; doing this the system has to delete all of the reviews associated with the reviewer deleted.
 
 6. **Delete Reviewer**: the admin can delete a Review from the system.
+
+7. **Find User**: The administrator can find the other user's informations ( username and password of him and the spider ) and can update them if it's necessary.
  
 ## UML Diagram of Use Case of the Spider
 ![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_use_case_spider.png)

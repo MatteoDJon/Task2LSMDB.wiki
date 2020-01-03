@@ -9,7 +9,7 @@ In all the sections is shown the specific UML Diagram per user and documented it
 
 ![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_generic_user.png)
 
-First of all the application has 3 types of user: **Generic User**, **Administrator** and **Spider**. The Generic User represent a generalisation of the others two users in order to allow them to perform the same operations of the Generic User and other personal operations.
+First of all the application has 3 types of user: **Generic User**, **Administrator** and **Spider**. The Generic User represent a generalisation of the Administrator in order to allow him to perform the same operations of the Generic User and other personal operations.
 
 The operations permitted to the Generic User are:
 

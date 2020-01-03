@@ -4,8 +4,8 @@
 The entities represented in the UML Analysis Classes has been translated into the database with a single collection, the *hotel* collection. The reason for that choice is that:
 - both the 'nation' and 'city' entity has only one attribute,the "name". It's useless to create two set of documents having only that single field, therefore it has been decided to integrate both of them inside the 'hotel' collection
 
-- the reviewer,for the same reason of 'nation' and 'city' (the single field) has been integrate inside the'review'
-- the 'review' document could be theoretically a collection, linked with a bidirectional relationship, realized with the 'document linking' paradigm, together with the 'hotel'. But for what are our use cases (in particular, for the one that when we search for an hotel, if it's present its reviews will be shown) it's is preferable to adopt the 'document embedding' solution, aggregating the review inside the 'hotel collection'.In this way the appliction won't have the need to read the in the mongodb for a specific 'hotel' and then access again to the db for each 'reviewID' present in the list of the reviews of the hotel
+- the reviewer, for the same reason of 'nation' and 'city' (the single field) has been integrate inside the'review'
+- the 'review' document could be theoretically a collection, linked with a bidirectional relationship, realized with the 'document linking' paradigm, together with the 'hotel'. But for what are our use cases (in particular, for the one that when we search for an hotel, if it's present its reviews will be shown) it's is preferable to adopt the 'document embedding' solution, aggregating the review inside the 'hotel collection'. In this way the appliction won't have the need to read the in the mongodb for a specific 'hotel' and then access again to the db for each 'reviewID' present in the list of the reviews of the hotel.
 
 The attributes in the 'hotel' will then be the following
 

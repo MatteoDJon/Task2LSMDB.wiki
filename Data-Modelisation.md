@@ -26,8 +26,8 @@ The attributes in the 'hotel' will then be the following
 
 The data implementation has been done using the JSON format for the colleciton
 
+```
 {
-   
    id: 2356
    Name: Hotel Parco Verde
    Description: "Bellissimo hotel immerso nel verde"
@@ -56,5 +56,5 @@ The data implementation has been done using the JSON format for the colleciton
    			Year: 2018
 		}
 	     ]
-
 }
+```

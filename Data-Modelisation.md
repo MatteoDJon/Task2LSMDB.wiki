@@ -22,7 +22,7 @@ The attributes in the 'hotel' will then be the following
 - City
 - Reviews
 
-Data Implementations:Collection
+## Data Implementations:Collection
 
 the data implementation has been done using the JSON format for the colleciton
 

@@ -54,8 +54,9 @@ Caso d'uso:
  
 **City Collection**
 
-Hotels: - campo hotelName per quando una volta scelta la città,voglio far vedere i nomi
-        - campo hotelLink per accedere ai document degli hotel su cui fare le statistiche
+Campo Hotels:
+ - campo hotelName per quando una volta scelta la città,voglio far vedere i nomi
+ - campo hotelLink per accedere ai document degli hotel su cui fare le statistiche
 
 ```
 {

@@ -1,7 +1,7 @@
 ![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_generic_user.png)
 ![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_use_case_admin.png)
+![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_use_case_spider.png)
 
-(click on this link if interested in a better view of the image https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/useCaseTask2.png)
 
 The application provides the user with various different functionalities:
 

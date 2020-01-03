@@ -31,7 +31,7 @@ The data implementation has been done using the JSON format
 Caso d'uso:
 
 - collection nation per quando voglio sapere tutte le nazioni->quindi il nome
-- cities: campo cityName per quando dalla nazione,voglio conoscere tutte le città che ci sono
+- cities: campo cityName per quando dalla nazione,voglio conoscere tutte le città che ci sono;
           campo cityID per quando scelgo una città,posso direttamente accedere al suo document
 
 ```

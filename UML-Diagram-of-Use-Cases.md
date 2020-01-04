@@ -25,7 +25,10 @@ The operations permitted to the Generic User are:
 
 ## UML Diagram of Use Case of the Administrator
 ![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_use_case_admin.png)
+
 **Note:** In the diagram the **blue** charts refer to the ones in the Generic User diagram.
+
+The administrator is generalized by the "Generic User", so it has all of its use cases. In addiction it has the right to perform exclusive operations during the workflow of the generic user, such as delete the entites that the application shows. 
 
 The administrator user has the right to delete every entity in the system and to handle the users ( administrator and spider ) informations, since that the system allows him to perform this operations:
 

@@ -36,7 +36,7 @@ The attributes will then be the following:
 - Name
 - Reviews
 
-The last collection is the _user_ collection. <br/> This collection contains the username, the password and the privilege of the user. This collection will contain only two document, one for the admin and one for the scraper, and it's necessary to allow them to login and have the possibility to execute the specific operations described in the use cases.
+The last collection is the _user_ collection. <br/> This collection contains the username, the password . This collection will contain only two document, one for the admin and one for the scraper, and it's necessary to allow them to login and have the possibility to execute the specific operations described in the use cases.
 
 The attributes will then be the following:
 
@@ -124,7 +124,6 @@ The data implementation has been done using the JSON format
    _id: 1111 
    Username: admin
    Password: admin
-   privilege: "admin"
 }
 
 ``` 

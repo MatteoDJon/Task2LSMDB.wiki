@@ -52,40 +52,55 @@ Sharding is a method for distributing data across multiple machines. A MongoDB s
 First of all it is needed to choose which collections the database need to shard and after that what could be the sharded-key.
 
 #### Shard-Key
-The most important collections in the database in terms of data dimension are the "Hotel" and the "Review" ones.
+The most important collections in the database in terms of data dimension is the "Hotel".
 
-For this reason it would be important to shard datas from this two collections. One possibile criteria to divide datas in shards would be represented by the **Nation** propriety of the collection "Hotel", that could be derived from its field **City**, since that both tripadvisor.com and booking.com provide datas equally distributed from nations.  
-
-Since that this two collection ( Hotel and Review ) are strongly correlated, it is important to ensure that both of them would be stored in the same shard, in order to provide a balanced cluster.  
-
-Following this reasoning even the City collection would be equally distributed through nations and it is, obviously, strongly correlated with nation to which it belongs. 
+For this reason it would be important to shard datas from this collection. One possibile criteria to divide datas in shards would be represented by the **Nation** propriety of the collection "Hotel", since that both tripadvisor.com and booking.com provide datas equally distributed from nations.
 
 So at the end, **it is possibile to shard datas using the shard-key "Nation"** providing all the collections listed above with the identifier of the Nation which they belong.
 
-The system will provides a primary shard, in which there are stored all the collection not sharded ( Nation and Reviewer ) and a part of the collections sharded by nation, and on the other cluster-nodes the sharded datas spread by nation,namely the collections Hotel, Review and City. 
+The system will provides a primary shard, in which there are stored all the collection not sharded ( Nation, Reviewer and User ) and a part of the collections sharded by nation, and on the other cluster-nodes the sharded datas spread by nation, namely the collection Hotel. 
 
 ![](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/soft_arch3.png)
 
 #### Sharding Strategy
 According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#sharding-strategy) it is necessary to choose a shard strategy among those offered by mongo.
 
-Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the collections Review and Hotel that store the shard-key information ( the City ones contains it yet ). For this reason the two collection became as shown above:
+Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the collection Hotel that store the shard-key information. For this reason the two collection became as shown above:
 
 **Hotel**
 
 ```
 {
-   _id: 2356
+    _id: 2356
    Name: Hotel Parco Verde
    Description: "Bellissimo hotel immerso nel verde"
-   numberReview: 21
-   averageRating: 6.0
-   serviceRating: 8.0
-   cleanlinessRating: 7.0
-   positionRating: 8.0
-   cityID: 3456
-   nationID: 2457564 ## the key shard
-   reviewList: [ 456,237,...,675 ]
+   NumberReview: 21
+   AverageRating: 6.0
+   ServiceRating: 8.0
+   CleanlinessRating: 7.0
+   PositionRating: 8.0
+   Nation: "Italia"
+   City: "Napoli"
+   NationID: 2457564 ## the key shard
+   Reviews: [
+		{
+                        _id: 3245
+			Reviewer:"GuidoGagl"
+			Text: " Bella posizione, ma sporco"
+   			Vote: 8.0
+   			Month: 'dec'
+   			Year: 2018
+		},
+		
+		{	
+                        _id: 3789
+			Reviewer:"MatteoD"
+			Text: " Mi sono trovato molto bene!"
+   			Vote: 9.0
+   			Month: 'nov'
+   			Year: 2018
+		}
+	     ]
 }
 ```
 

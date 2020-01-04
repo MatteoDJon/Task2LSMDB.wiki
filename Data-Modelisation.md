@@ -3,7 +3,8 @@
 
 The entities represented in the UML Analysis Classes has been translated into the database with 4 collections.The polar star for these realization is the intention of translating the entities into a data structure that can be best suited for our use cases.
 
-The first collection is the nation collection; this specific collection is usefull for when the application needs to retrieve a list of all the nations mapped in the db ( an operation executed everytime the generic user requests to read the statistics or analytics and must decide on which ). Inside the collection it has also been decided to embed the cities; in this way when a nation has been selected, it's not necessary to access again on the db to read the cities. Each city embedded contains also a list of all the hotel located on it; with these solution once a city has been selected, the application yet knows on which hotels compute the statistics or analytics.
+The first collection is the _nation_ collection. 
+This specific collection is usefull for when the application needs to retrieve a list of all the nations mapped in the db ( an operation executed everytime the generic user requests to read the statistics or analytics and must decide on which ). Inside the collection it has also been decided to embed the cities; in this way when a nation has been selected, it's not necessary to access again on the db to read the cities. Each city embedded contains also a list of all the hotel located on it; with these solution once a city has been selected, the application yet knows on which hotels compute the statistics or analytics.
 
 The attributes will then be the following:
 

@@ -56,9 +56,9 @@ The most important collections in the database in terms of data dimension is the
 
 For this reason it would be important to shard datas from this collection. One possibile criteria to divide datas in shards would be represented by the **Nation** propriety of the collection "Hotel", since that both tripadvisor.com and booking.com provide datas equally distributed from nations.
 
-So at the end, **it is possibile to shard datas using the shard-key "Nation"** providing all the collections listed above with the identifier of the Nation which they belong.
+At the end, **it is possibile to shard datas using the shard-key "Nation"** providing all the collections listed above with the identifier of the Nation which they belong.
 
-The system will provides a primary shard, in which there are stored all the collection not sharded ( Nation, Reviewer and User ) and a part of the collections sharded by nation, and on the other cluster-nodes the sharded datas spread by nation, namely the collection Hotel. 
+The system will provides a primary shard, in which there are stored all the collection not sharded ( Nation, Reviewer and User ) and a part of the collection sharded by nation, and on the other cluster-nodes the sharded datas spread by nation, namely the collection Hotel. 
 
 ![](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/soft_arch3.png)
 

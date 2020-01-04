@@ -12,7 +12,7 @@ The attributes will then be the following:
 - Name
 - Cities
 
-The second collection is the _hotel_ collection. This collection contains all the informations related to an hotel, obtained andand inserted by the scraper. Given that it's also on our use cases to, once we search for an hotel, read all the reviews related to it, all the reviews have been embedded inside. In addition, each review is indexed by the application before being inserted so that it can be individually identified.
+The second collection is the _hotel_ collection. <br/> This collection contains all the informations related to an hotel, obtained andand inserted by the scraper. Given that it's also on our use cases to, once we search for an hotel, read all the reviews related to it, all the reviews have been embedded inside. In addition, each review is indexed by the application before being inserted so that it can be individually identified.
 
 The attributes will then be the following:
 
@@ -28,7 +28,7 @@ The attributes will then be the following:
 - City
 - Reviews
 
-The third collection is the _reviewer_ collection. This collection contains the name of the reviewer and also a list of all the ID of the review it has done. An alternative solution could have been to embed into this collection its reviews, but that would have been a redundancy, given they are yet present in the 'hotel' collection, not justified by the fact that the operation of searching for a reviewer and consequentially read its reviews is executed way fewer time than the research of an hotel ( and therefore it's not a problem to access again to the db to read the reviews from the 'hotel' collections).
+The third collection is the _reviewer_ collection. <br/> This collection contains the name of the reviewer and also a list of all the ID of the review it has done. An alternative solution could have been to embed into this collection its reviews, but that would have been a redundancy, given they are yet present in the 'hotel' collection, not justified by the fact that the operation of searching for a reviewer and consequentially read its reviews is executed way fewer time than the research of an hotel ( and therefore it's not a problem to access again to the db to read the reviews from the 'hotel' collections).
 
 The attributes will then be the following:
 
@@ -36,7 +36,7 @@ The attributes will then be the following:
 - Name
 - Reviews
 
-The last collection is the _user_ collection. This collection contains the username, the password and the privilege of the user. This collection will contain only two document, one for the admin and one for the scraper, and it's necessary to allow them to login and have the possibility to execute the specific operations described in the use cases.
+The last collection is the _user_ collection. <br/> This collection contains the username, the password and the privilege of the user. This collection will contain only two document, one for the admin and one for the scraper, and it's necessary to allow them to login and have the possibility to execute the specific operations described in the use cases.
 
 The attributes will then be the following:
 

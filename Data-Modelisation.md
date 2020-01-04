@@ -99,7 +99,7 @@ campo reviews con :
 
 ```
 {
-   id: 2356
+   _id: 2356
    Name: GuidoGagl
    reviews:[ 3245, 6781 ]
 }

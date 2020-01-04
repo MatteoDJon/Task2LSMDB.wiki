@@ -28,7 +28,7 @@ The attributes will then be the following:
 - City
 - Reviews
 
-The third collection is the _reviewer_ collection. <br/> This collection contains the name of the reviewer and also a list of all the ID of the review it has done. An alternative solution could have been to embed into this collection its reviews, but that would have been a redundancy, given they are yet present in the 'hotel' collection, not justified by the fact that the operation of searching for a reviewer and consequentially read its reviews is executed way fewer time than the research of an hotel ( and therefore it's not a problem to access again to the db to read the reviews from the 'hotel' collections).
+The third collection is the _reviewer_ collection. <br/> This collection contains the name of the reviewer and also a list of all the ID of the review it has done. An alternative solution could have been to embed into this collection its reviews; but that would have been a redundancy given they are yet present in the 'hotel' collection, and it's not justified by the fact that the operation of searching for a reviewer and consequentially read its reviews is executed way fewer time than the research of an hotel ( and therefore it's not a problem to access again to the db to read the reviews from the 'hotel' collections).
 
 The attributes will then be the following:
 

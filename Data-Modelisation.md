@@ -12,7 +12,7 @@ The attributes will then be the following:
 - Name
 - Cities
 
-The second collection is the _hotel_ collection. <br/> This collection contains all the informations related to an hotel ( namely the name,description,number of reviews and all the ratings, each one corresponding to a characteristic evaluated in the sites), obtained and inserted by the scraper. Given that it's also on our use cases to, once there is a search for an hotel, read all the reviews related to it, all the reviews have been embedded inside. In addition, each review is indexed by the application before being inserted so that it can be individually identified.
+The second collection is the _hotel_ collection. <br/> This collection contains all the informations related to an hotel (namely the name,description,number of reviews and all the ratings, each one corresponding to a characteristic evaluated in the sites), obtained and inserted by the scraper. Given that it's also on our use cases to, once there is a search for an hotel, read all the reviews related to it, all the reviews have been embedded inside. In addition, each review is indexed by the application before being inserted so that it can be individually identified.
 
 
 The attributes will then be the following:

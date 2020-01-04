@@ -42,7 +42,7 @@ The administrator user has the right to delete every entity in the system and to
 
 5. **Delete Reviewer**: the admin can delete a Reviewer from the system; doing this the system has to delete all of the reviews associated with the reviewer deleted.
 
-6. **Delete Reviewer**: the admin can delete a Review from the system.
+6. **Delete Review**: the admin can delete a Review from the system.
 
 7. **Find User**: The administrator can find the other user's informations ( username and password of him and the spider ) and can update them if it's necessary.
  

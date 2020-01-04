@@ -36,41 +36,17 @@ Caso d'uso:
 
 ```
 {
-   id: 2333
+   _id: 2333
    Name: Italia
    Cities: [
 		{
 			cityName:"Napoli"
-                        cityID:123
+                        hotelList: [ 123,456 ]
 		},
 		
 		{	
 			cityName:"Genova"
-			cityID:456
-		}
-	     ]
-}
-```
- 
-**City Collection**
-
-Campo Hotels:
- - campo hotelName per quando una volta scelta la città,voglio far vedere i nomi
- - campo hotelLink per accedere ai document degli hotel su cui fare le statistiche
-
-```
-{
-   id: 123
-   Name: Napoli
-   Hotels: [
-		{
-			hotelName:"Napoli"
-                        hotelID:123
-		},
-		
-		{	
-			hotelName:"Genova"
-			hotelID:456
+			hotelList: [ 321,421 ]
 		}
 	     ]
 }
@@ -83,7 +59,7 @@ Campo Hotels:
 
 ```
 {
-   id: 2356
+   _id: 2356
    Name: Hotel Parco Verde
    Description: "Bellissimo hotel immerso nel verde"
    numberReview: 21
@@ -91,10 +67,11 @@ Campo Hotels:
    serviceRating: 8.0
    cleanlinessRating: 7.0
    positionRating: 8.0
-   nation:"Italia"
+   nation: "Italia"
    city: "Napoli"
    reviews: [
 		{
+                        _id:3245
 			reviewer:"GuidoGagl"
 			Text: " Bella posizione, ma sporco"
    			Vote: 8.0
@@ -103,6 +80,7 @@ Campo Hotels:
 		},
 		
 		{	
+                        _id:3789
 			reviewer:"MatteoD"
 			Text: " Mi sono trovato molto bene!"
    			Vote: 9.0
@@ -119,32 +97,23 @@ campo reviews con :
 - tutti i dati delle reviews per quando cerco un reviewer e ne leggo tutte le reviews anche(embedded per evitare di accedere due volte)
 - con hotelID dentro che può essere utile quando faccio la delete del reviewer per levare le reviews associate al reviewer anche dal hotel document relativo
 
-
-
 ```
 {
    id: 2356
    Name: GuidoGagl
-   reviews: [
-		{
-                        HotelName: Hotel Parco Verde
-                        HotelID: 2356
-			Text: " Bella posizione, ma sporco"
-   			Vote: 8.0
-   			Month: 'dec'
-   			Year: 2018
-                        
-		},
-		
-		{	
-			HotelName: Hotel Gergogli
-                        HotelID:2343
-			Text: " Così così"
-   			Vote: 7.0
-   			Month: 'set'
-   			Year: 2018
-		}
-	     ]
+   reviews:[ 3245, 6781 ]
 }
+
 ```
 
+**User Collection**
+
+```
+{
+   _id: 1111 
+   Username: admin
+   Password: admin
+   privilege: "admin"
+}
+
+```

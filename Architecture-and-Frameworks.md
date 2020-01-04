@@ -132,8 +132,8 @@ def insert(entity, *values)
 	if(entity=="Hotel"):
 		Attributes = hotelAttributes
 		collection = db.hotel
-	elif(entity=="Review"):
-		Attributes = reviewAttributes
+	elif(entity=="Reviewer"):
+		Attributes = reviewerAttributes
 		collection = db.review
 	. . . .
 
@@ -150,7 +150,7 @@ def read(entity, attribute, value)
 	db=client.test_database
 	if(entity=="Hotel"): 
 		objectToReturn=db.hotels.find_one({attribute:value})
-	elif(entity=="Reviewer"):
+	elif(entity=="Reviewerer"):
 		objectToReturn=db.review.find_one({attribute:value})
 
 	. . . . .
@@ -182,16 +182,3 @@ def delete(entity,value)
 	elif(entity=="Review"):
 		. . . . . ..
 ```
-
-**Statistic**
-In order to retrieve the number of hotels in a specific city or nation (_type_ is either cityID or NationID) having positive, neutral or negative feedback with respect to a specific field .
-This can be achieved using _count()_ method: 
-```
- def make_statistic(self, chosen, place, type):
-        db = self.client.test_database
-        coll=db.hotels
-        numPos=db.hotels.count({ "$and":[{chosen: {"$gt": 6}},{type:place}] } )
-        numNeg=db.hotels.count({ "$and":[{chosen: {"$lt": 5}},{type:place}] } )
-        numMed= db.hotels.count({type:place})-(numPos+numNeg)
-```
-

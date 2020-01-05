@@ -104,22 +104,6 @@ Since that the **shard key evaluated for this project is the identifier of the "
 }
 ```
 
-**Review**
-
-```
-{
-   _id: 456
-   nationID: 2457564 ## the key shard
-   Text: " Bella posizione, ma sporco"
-   Vote: 8.0
-   Month: dec
-   Year: 2018
-   ReviewerID: 4532
-}
-```
-
-
-
 ## PyMongo Framework 
 
 PyMongo is a Python distribution containing tools for working with MongoDB. In our application it has been decided to use it to connect and interact with the database.

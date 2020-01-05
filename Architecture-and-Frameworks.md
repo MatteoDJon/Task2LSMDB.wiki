@@ -54,9 +54,9 @@ First of all it is needed to choose which collections the database need to shard
 #### Shard-Key
 The most important collections in the database in terms of data dimension is the "Hotel".
 
-For this reason it would be important to shard datas from this collection. One possibile criteria to divide datas in shards would be represented by the **Nation** propriety of the collection "Hotel", since that both tripadvisor.com and booking.com provide datas equally distributed from nations.
+For this reason it would be important to shard datas from this collection. A possibile criteria to divide datas in shards would be represented by the **Nation** propriety of the collection "Hotel", since that both tripadvisor.com and booking.com provide datas equally distributed from nations.
 
-At the end, **it is possibile to shard datas using the shard-key "Nation"** providing all the collections listed above with the identifier of the Nation which they belong.
+That's solution has been adopted in the application, in fact  **the datas have been sharded using the shard-key "Nation"**.
 
 The system will provides a primary shard, in which there are stored all the collection not sharded ( Nation, Reviewer and User ) and a part of the collection sharded by nation, and on the other cluster-nodes the sharded datas spread by nation, namely the collection Hotel. 
 
@@ -65,7 +65,7 @@ The system will provides a primary shard, in which there are stored all the coll
 #### Sharding Strategy
 According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#sharding-strategy) it is necessary to choose a shard strategy among those offered by mongo.
 
-Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the collection Hotel that store the shard-key information. For this reason the two collection became as shown above:
+Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the 'hotel'collection that stores the shard-key information. For this reason the 'hotel' collection becames as shown below:
 
 **Hotel**
 

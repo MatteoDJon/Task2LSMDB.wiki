@@ -103,9 +103,9 @@ Since that the **shard key evaluated for this project is the identifier of the "
 }
 ```
 
-In order to made more efficient also the read operation for the "reviewer" collection, it is important to modify event their documents. Indeed, according with the uses cases diagram, when a user asks for a reviewer documents, the system have also to read all the reviews done by it. So, since that the system doesn't know about in what Nation are the hotels which the reviews are associated, it has to perform queries to all the shards in the cluster.
+In order to make  the read operation for the "reviewer" collection more efficient, it is important to modify event their documents. Indeed, according with the uses cases diagram, when a user asks for a reviewer documents, the system have also to read all the reviews done by it. So, since that the system doesn't know about in which Nation are the hotels with the reviews associated, it has to perform queries on all the shards in the cluster.
 
-To avoid this issue it is sufficient to modify even the reviews collection adding the shard key that the system needs to know to find the exact position of the shard in which are stored the reviews that it want to find.
+To avoid this issue it is sufficient to modify the reviews collection adding the shard key that the system needs to know to find the exact position of the shard in which the reviews, that it wants to find, are stored.
 
 ```
 {

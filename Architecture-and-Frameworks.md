@@ -65,10 +65,9 @@ The system will provides a primary shard, in which there are stored all the coll
 #### Sharding Strategy
 According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#sharding-strategy) it is necessary to choose a shard strategy among those offered by mongo.
 
-Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the 'hotel'collection that stores the shard-key information. For this reason the 'hotel' collection becames as shown below:
+Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the 'hotel' collection that stores the shard-key information. For this reason the 'hotel' collection becames as shown below:
 
 **Hotel**
-
 ```
 {
     _id: 2356
@@ -104,6 +103,28 @@ Since that the **shard key evaluated for this project is the identifier of the "
 }
 ```
 
+In order to made more efficient also the read operation for the "reviewer" collection, it is important to modify event their documents. Indeed, according with the uses cases diagram, when a user asks for a reviewer documents, the system have also to read all the reviews done by it. So, since that the system doesn't know about in what Nation are the hotels which the reviews are associated, it has to perform queries to all the shards in the cluster.
+
+To avoid this issue it is sufficient to modify even the reviews collection adding the shard key that the system needs to know to find the exact position of the shard in which are stored the reviews that it want to find.
+
+```
+{
+   _id: 2356
+   Name: GuidoGagl
+   Reviews:
+       [
+           {
+            nationId: 65343
+            reviewsId: [5367843, 15267384, 1362843]
+            },
+            {
+            nationId: 52738
+            reviewsId: [ 235465 ]
+            }
+       ]
+}
+```
+  
 ## PyMongo Framework 
 
 PyMongo is a Python distribution containing tools for working with MongoDB. In our application it has been decided to use it to connect and interact with the database.

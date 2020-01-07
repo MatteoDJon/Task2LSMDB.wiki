@@ -9,13 +9,13 @@ The _User_ entity represents the two type of user (administrator and spider) whi
 
 The _Nation_ entity and the _City_, entity, both with the attribute 'name', represent respectively a nation and a city that will be mapped in the db. They have a 1-1..N relationship because each city belongs to only one nation but each nation can have more than one city(but at least one, otherwhise is useless to have a nation without a city).
 
-The _Hotel_ entity represents an hotel, whose data have been scraped and inserted by the spider. Consequentially its attribute are the name,the address,the description, the number of reviews and the average rating ( this two attributes are statical and not dinamical because it has been decided to insert only the most recent reviews and so, the computation done on them would have missed a big part of the reviews'history) and all the other ratings( cleanliness,quality/price,position and service) that the sites personally compute. 
+The _Hotel_ entity represents an hotel, whose data have been scraped and inserted by the spider. Consequentially its attribute are the name,the address,the description, the number of reviews and the average rating ( this two attributes are statical and not dinamical because it has been decided to insert only the most recent reviews and so, the computation done on them would have missed a big part of the review history) and all the other ratings( cleanliness, quality/price, position and service) that the sites personally compute. 
 The _Hotel_ entity has a 1..N-1 relationship with the _City_ entity, because each hotel is located in only one city, and each city must have at least one hotel to be mapped.
 The _Hotel_ entity also have a 0..N-1 relationship with the _Review_ entity, because it's possible that an hotel doesn't have any review but at the same time to have more than one; on the other hand, a review is done only on an Hotel.
 
 The _Review_ entity represents a generic reviews written by a reviewer. For that reason, there is a 1-0..N with the _Reviewer_ entity, because each review is done by only one reviewer, while each reviewer can have done 0 or an undefined number of review. The attributes are the text,vote, month and year.
 
-The last entity is the _Reviewer_ entity, whose only characterazing attribute is the name
+The last entity is the _Reviewer_ entity, whose only characterazing attribute is the 'name'
 
 ## Data Model
 

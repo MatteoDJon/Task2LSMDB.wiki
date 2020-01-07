@@ -7,7 +7,7 @@ The diagram of Analysis Classes is formed by 6 entities: Nation,City,Hotel,Revie
 
 The _User_ entity represents the two type of user (administrator and spider) which identity is required to be confirmed through an operation of login; for that reason it has the attributes username and password.
 
-The _Nation_ entity and the _City:, entity, both with the attribute 'name', represent respectively a nation and a city that will be mapped in the db. They have a 1-1..N relationship because each city belongs to only one nation but each nation can have more than one city(but at least one, otherwhise is useless to have a nation without a city).
+The _Nation_ entity and the _City_, entity, both with the attribute 'name', represent respectively a nation and a city that will be mapped in the db. They have a 1-1..N relationship because each city belongs to only one nation but each nation can have more than one city(but at least one, otherwhise is useless to have a nation without a city).
 
 The _Hotel_ entity represents an hotel, whose data have been scraped and inserted by the spider. Consequentially its attribute are the name,the address,the description, the number of reviews and the average rating ( this two attributes are statical and not dinamical because it has been decided to insert only the most recent reviews and so, the computation done on them would have missed a big part of the reviews'history) and all the other ratings( cleanliness,quality/price,position and service) that the sites personally compute. 
 The _Hotel_ entity has a 1..N-1 relationship with the _City_ entity, because each hotel is located in only one city, and each city must have at least one hotel to be mapped.

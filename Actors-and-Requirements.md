@@ -38,6 +38,8 @@ to search for a reviewer and, if it's present in the system, to read its reviews
 * to calculate the analytics for a desired city or nation. 
 
 ## Non Functional requirements
-* High availability of the datas in order to allow the user to use the application every moment it wants
-* Low response time when asking for analytics or statistics to make the application more interactive
-* A certain level-of consistency of the datas stored in order to show to users usually the newer datas
+* Capability of handling large volume of datas, since that the scraper will takes continuously datas from 2 big websites.
+* Capability of handling datas that would change in time: since that, both tripadvisor and booking, can update the style of their site whenever they want it is important that the application can handle datas that can change in terms of type and concept. 
+* High availability of the datas in order to allow the user to use the application every moment it wants.
+* Low response time when asking for analytics or statistics to make the application more interactive.
+* A certain level-of consistency of the datas stored in order to show to users usually the newer datas.

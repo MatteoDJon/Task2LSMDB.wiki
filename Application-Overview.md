@@ -34,9 +34,9 @@ From this point the admin will be able to execute various operations not executa
 
 * Delete a reviewer: This operation should be, ideally, preceded by the find of a specific reviewer, so that all of its reviews can be read. In the case, after analyzing the content of the text and the vote of such reviews, the user is detected as a "troll", not so uncommon to be found in site like Tripadvisor and Booking, the admin can delete the reviewer from the db, reviews included.
 
-- Delete a review: There is the case where not all the reviews a reviewer has done all are all false. In that case is preferable to delete only the specious ones.
+* Delete a review: There is the case where not all the reviews a reviewer has done all are all false. In that case is preferable to delete only the specious ones.
 
-- Find user: the admin can search for an admin or the scraper. If it's found, its information (such as the password) will be shown and can be later on modified
+* Find user: the admin can search for an admin or the scraper. If it's found, its information (such as the password) will be shown and can be later on modified
 
 If the user is a spider, it can login with its credentials.
 From this point the spider will be able to execute some functions not available to the common user such as:

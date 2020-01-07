@@ -20,7 +20,30 @@ When asking for **analytics** the system will show **the average rating vote fro
 
 At the end, the list of the hotels, with their attributes, from which statistics and analytics are made from is shown to the user.
 
-If the user is an administrator, it can confirm its identity by logging in with its credentials. From this point the admin will be able to execute various operations not executable by common users such as:
+In addition, the user can search a specific reviewer or hotel and if it's found by the application in the db, their relative informations (namely,for an hotel the nation,city,number or reviews and all the ratings, while for an user all of the reviews it has done) will be shown.
+
+
+If the user is an administrator, it can confirm its identity by logging in with its credentials. 
+From this point the admin will be able to execute various operations not executable by common users such as:
+
+* Delete a nation: the admin may not be interested in monitoring a specific nation, and its city, anymore
+
+* Delete a city: the admin may not be interested in monitoring a specific city, with its hotel, anymore
+
 * Delete an hotel: the admin may need to delete an hotel that is no longer in business
-* Browse reviewers: the admin may want to delete from the database possible "troll users", not so uncommon to be found in site like Tripadvisor and Booking. With such goal in mind, the first thing to do is to read a list of all the reviewers 
-* Find reviewer: the admin can search for a specific user, suspected to be a "troll". If the nickname is found in the database, all its reviews will be shown, and then the administrator can confirm or erase the suspect by conducting a personal analysis based on the votes and the texts of the reviews the reviewer has submitted.
+
+* Delete a reviewer: This operation should be, ideally, preceded by the find of a specific reviewer, so that all of its reviews can be read. In the case, after analyzing the content of the text and the vote of such reviews, the user is detected as a "troll", not so uncommon to be found in site like Tripadvisor and Booking, the admin can delete the reviewer from the db, reviews included.
+
+- Delete a review: There is the case where not all the reviews a reviewer has done all are all false. In that case is preferable to delete only the specious ones.
+
+- Find user: the admin can search for an admin or the scraper. If it's found, its information (such as the password) will be shown and can be later on modified
+
+If the user is a spider, it can login with its credentials.
+From this point the spider will be able to execute some functions not available to the common user such as:
+
+* Scrape datas: the spider can scrape some data, saving them in a specific file that can be next accessed to insert
+the relative informations in the db
+
+* Insert hotel: the spider can insert an hotel in the db with all of its information
+
+* Inser review: the spider may just need to add a single review to an hotel, if the hotel is yet present in the db 

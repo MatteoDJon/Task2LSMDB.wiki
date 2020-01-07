@@ -36,7 +36,7 @@ The first one is the _User_ collection whose attributes are the same of the enti
 The second one is the _Hotel_ Collection. Other than containing the attributes present in its entity, other additional fields have been added inside because of the traduction of the relationships present.
 First, both the 'Nation' and 'City' entities have been translated as attributes inside the collection. 
 Second, each 'Review' entity per hotel has been inserted as an embedded document inside (in this way one of the most commonly used use case is easily satisfiable, in fact with this solution when an hotel is searched, the application has an
-immediat access to its reviews). Integrated inside the  embedded'review' document there is also the 'Reviewer', an attribute represeting the traduction of the relationship between the review and the reviewer.
+immediat access to its reviews). Integrated inside each  embedded 'Review' document there is also the 'Reviewer', an attribute represeting the traduction of the relationship between the review and the reviewer.
 
 
 **Hotel Collection**

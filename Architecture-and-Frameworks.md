@@ -68,16 +68,16 @@ According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#s
 
 Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. 
 
-Now this solution create a lot of problems when performing read-operation that are not strongly correlated with the shard-key. In this case the mongos query-router has to answer for the information to each shard in the cluster.
+Now, this solution creates a lot of problem when performing read-operation that are not strongly correlated with the shard-key. In this case the mongos query-router has to answer for the information to each shard in the cluster.
 
-Considering the Use-Case Diagram there are 3 case in which user answer for informations that are stored in the collection Hotel, even if he doesn't know the his nation:
-* When he wants to find a Hotel directly by his name
-* When he wants to find the list of the nations present in the database
-* When he wants to find a reviewer ( seeing all of his reviews )
+Considering the Use-Case Diagram there are 3 case in which user answers for informations that are stored in the collection Hotel, without knowing the  nation:
+* When it wants to find a Hotel directly by its name
+* When it wants to find the list of the nations present in the database
+* When it wants to find a reviewer ( also reading all of its reviews )
 
-For the first one it is really un-likely that a user asks for an hotel that he doesn't have already seen using the statistics/analytics command. In this case it would be enough that the client-side application caches in memory a list of a Hotel-Nation, when it shows the hotels in a city or in a nation to the user, and, using that information, ask to the correct shard when the user want to find a specific hotel.
+For the first one it is really unlikely that a user asks for an hotel that it doesn't have already seen using the statistics/analytics command. In this case it would be enough that the client-side application caches in memory a list of a Hotel-Nation, when it shows the hotels in a city or in a nation to the user, and, using that information, asks to the correct shard when the user wants to find a specific hotel.
 
-For the second one it could be useful to store the informations about the nation's name and the nation's identifier ( shard-key ) in the primary shard. Doing this, when the client want to read all the nations stored in the database, the system could simply answer from one shard with the nation name and the shard-key. So the client application can store this information in memory and reused it whenever it wants because it is supposed that it would not change frequently in the database.
+For the second one it could be usefull to store the informations about the nation's name and the nation's identifier ( shard-key ) in the primary shard. By doing this, when a client wants to read all the nations stored in the database, the system could simply answer from one shard with the nation name and the shard-key. So the client application can store this information in memory and reused it whenever it wants because it is supposed that it would not change frequently in the database.
 
 The new collection "Nation" could simply be:
 ```
@@ -87,7 +87,7 @@ The new collection "Nation" could simply be:
 }
 ```
      
-For the last one it could be enough to store the information about in which Nation every reviewer made their reviews. A possibile solution could be modify the Nation collection create before inserting a list of reviewer: 
+For the last one it could be enough to store the information in which Nation every reviewer made their reviews. A possibile solution could be modify the Nation collection just created by inserting a list of reviewer: 
 
 ```
 {
@@ -97,7 +97,7 @@ For the last one it could be enough to store the information about in which Nati
 }
 ```
 
-Note that it is likely that reviewer made the most of their review for the nation in which they live. So it is probable that this information could be not repeated a lot between the documents of this collection. Furthermore in order to optimize this operation it could be possibile to provide an indexing system for the users using mongo. 
+Note that it is likely that reviewer writes the majority of its review in the nation where it lives. So it is probable that this information won't be not repeated a lot between the documents of this collection. Furthermore in order to optimize this operation it could be possibile to provide an indexing system for the users using mongo. 
   
 ## PyMongo Framework 
 

@@ -1,84 +1,43 @@
 ## Analysis Classes
 ![Analysis Classes Diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/UML_Analysis_Classes.png)
 
-Qui la descrizione del diagramma delle classi d'analisi
+## Analysis Classes Diagram Description
+
+The diagram of Analysis Classes is formed by 6 entities: Nation,City,Hotel,Review,Reviewer and User.
+
+The _User_ entity represents the two type of user (administrator and spider) which identity is required to be confirmed through an operation of login; for that reason it has the attributes username and password.
+
+The _Nation_ entity and the _City:, entity, both with the attribute 'name', represent respectively a nation and a city that will be mapped in the db. They have a 1-1..N relationship because each city belongs to only one nation but each nation can have more than one city(but at least one, otherwhise is useless to have a nation without a city).
+
+The _Hotel_ entity represents an hotel, whose data have been scraped and inserted by the spider. Consequentially its attribute are the name,the address,the description, the number of reviews and the average rating ( this two attributes are statical and not dinamical because it has been decided to insert only the most recent reviews and so, the computation done on them would have missed a big part of the reviews'history) and all the other ratings( cleanliness,quality/price,position and service) that the sites personally compute. 
+The _Hotel_ entity has a 1..N-1 relationship with the _City_ entity, because each hotel is located in only one city, and each city must have at least one hotel to be mapped.
+The _Hotel_ entity also have a 0..N-1 relationship with the _Review_ entity, because it's possible that an hotel doesn't have any review but at the same time to have more than one; on the other hand, a review is done only on an Hotel.
+
+The _Review_ entity represents a generic reviews written by a reviewer. For that reason, there is a 1-0..N with the _Reviewer_ entity, because each review is done by only one reviewer, while each reviewer can have done 0 or an undefined number of review. The attributes are the text,vote, month and year.
+
+The last entity is the _Reviewer_ entity, whose only characterazing attribute is the name
 
 ## Data Model
 
-Qui la descrizione di come abbiamo implementato il diagramma delle classi d'analisi usando JSON e MongoDB
-( come abbiamo esplicitato le relazioni ? City e Nation come attributi, Review attraverso document embedding, Reviewer come attributo di Review )
+The entities in the Analysis Classes diagram has been translated into the database using JSON and MongoDB with two collections.
 
---> due sole collection: Hotel e Use
+The first one is the 'User' collection whose attributes are the same of the entity.
 
-The entities represented in the UML Analysis Classes has been translated into the database with 4 collections. <br/>The polar star for these realization is the intention of translating the entities into a data structure that can be best suited for our use cases.
-
-The first collection is the _nation_ collection. <br/>
-This specific collection is usefull for when the application needs to retrieve a list of all the nations mapped in the db ( an operation executed everytime the generic user requests to read the statistics or analytics and must decide on which ). Inside the collection it has also been decided to embed the cities; in this way when a nation has been selected, it's not necessary to access again on the db to read the cities. Each city embedded contains also a list of all the hotel located on it; with these solution once a city has been selected, the application yet knows on which hotels compute the statistics or analytics.
-
-The attributes will then be the following:
-
-- MongoID
-- Name
-- Cities
-
-The second collection is the _hotel_ collection. <br/> This collection contains all the informations related to an hotel namely the name, description,number of reviews and all the ratings, each one corresponding to a characteristic evaluated in the sites. All the ratings are statically inserted because are all personally evaluated in TripAdvisor and Booking and the application won't have the necessary information to compute them; the only exception could have been the 'numberReview' and 'averageReview' that could have been obtained with the reviews in the db, but if that solution is adopted a lot of the "history" of the reviews would have been lost because in our db only the most recent reviews are present.  Given that it's also on our use cases to, once there is a search for an hotel, read all the reviews related to it, all the reviews have been embedded inside. In addition, each review is indexed by the application before being inserted so that it can be individually identified.
-
-
-The attributes will then be the following:
-
-- MongoID 
-- Name
-- Description
-- NumberReview
-- AverageRating
-- ServiceRating
-- CleanlinessRating
-- PositionRating
-- Nation
-- City
-- Reviews
-
-The third collection is the _reviewer_ collection. <br/> This collection contains the name of the reviewer and also a list of all the ID of the review it has done. An alternative solution could have been to embed into this collection its reviews; but that would have been a redundancy given they are yet present in the 'hotel' collection, and it's not justified by the fact that the operation of searching for a reviewer and consequentially read its reviews is executed way fewer time than the research of an hotel ( and therefore it's not a problem to access again to the db to read the reviews from the 'hotel' collections).
-
-The attributes will then be the following:
-
-- MongoID
-- Name
-- Reviews
-
-The last collection is the _user_ collection. <br/> This collection contains the username, the password . This collection will contain only two document, one for the admin and one for the scraper, and it's necessary to allow them to login and have the possibility to execute the specific operations described in the use cases.
-
-The attributes will then be the following:
-
-- MongoID
-- Username
-- Password
-- Privilege
-
-## Data Implementations:Collection
-
-The data implementation has been done using the JSON format
-
-**Nation Collection**
-
+**User Collection**
 
 ```
 {
-   _id: 2333
-   Name: Italia
-   Cities: [
-		{
-			cityName:"Napoli"
-                        hotelList: [ 123,456 ]
-		},
-		
-		{	
-			cityName:"Genova"
-			hotelList: [ 321,421 ]
-		}
-	     ]
+   _id: 1111 
+   Username: admin
+   Password: admin
 }
-```
+
+``` 
+The second one is the 'Hotel' Collection. Other than containing the attributes present in its entity, other additional fields have been added inside because of the traduction of the relationships present.
+First, both the 'Nation' and 'City' entities have been translated as attributes inside the collection. 
+Second, each 'Review' entity per hotel has been inserted as an embedded document inside (in this way one of the most commonly used use case is easily satisfiable, in fact with this solution when an hotel is searched, the application has an
+immediat access to its reviews). Integrated inside the  embedded'review' document there is also the 'Reviewer', an attribute represeting the traduction of the relationship between the review and the reviewer.
+
 
 **Hotel Collection**
 
@@ -116,24 +75,3 @@ The data implementation has been done using the JSON format
 }
 ```
 
-**Reviewer Collection**
-
-```
-{
-   _id: 2356
-   Name: GuidoGagl
-   Reviews:[ 3245, 6781 ]
-}
-
-```
-
-**User Collection**
-
-```
-{
-   _id: 1111 
-   Username: admin
-   Password: admin
-}
-
-``` 

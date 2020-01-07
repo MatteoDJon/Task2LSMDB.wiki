@@ -45,6 +45,7 @@ Note that this condition influences the consistency of the datas retrieved by cl
 
 ### Sharding
 Sharding is a method for distributing data across multiple machines. A MongoDB sharded cluster consists of the following members:
+
 * shard: Each shard contains a subset of the sharded data. Each shard can be deployed as a replica set.
 * mongos: The mongos acts as a query router, providing an interface between client applications and the sharded cluster.
 * config servers: Config servers store metadata and configuration settings for the cluster. 
@@ -58,72 +59,45 @@ For this reason it would be important to shard datas from this collection. A pos
 
 That's solution has been adopted in the application, in fact  **the datas have been sharded using the shard-key "Nation"**.
 
-The system will provides a primary shard, in which there are stored all the collection not sharded ( Nation, Reviewer and User ) and a part of the collection sharded by nation, and on the other cluster-nodes the sharded datas spread by nation, namely the collection Hotel. 
+The system will provides a primary shard, in which there are stored all the collection not sharded ( User ) and a part of the collection sharded by nation, and on the other cluster-nodes the sharded datas spread by nation, namely the collection Hotel. 
 
 ![](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/soft_arch3.png)
 
 #### Sharding Strategy
 According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#sharding-strategy) it is necessary to choose a shard strategy among those offered by mongo.
 
-Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. In order to do this it is important to add a field in the 'hotel' collection that stores the shard-key information. For this reason the 'hotel' collection becames as shown below:
+Since that the **shard key evaluated for this project is the identifier of the "Nation" collection**, it is more adaptable for this purpose the Hashed-Sharding strategy. 
 
-**Hotel**
+Now this solution create a lot of problems when performing read-operation that are not strongly correlated with the shard-key. In this case the mongos query-router has to answer for the information to each shard in the cluster.
+
+Considering the Use-Case Diagram there are 3 case in which user answer for informations that are stored in the collection Hotel, even if he doesn't know the his nation:
+* When he wants to find a Hotel directly by his name
+* When he wants to find the list of the nations present in the database
+* When he wants to find a reviewer ( seeing all of his reviews )
+
+For the first one it is really un-likely that a user asks for an hotel that he doesn't have already seen using the statistics/analytics command. In this case it would be enough that the client-side application caches in memory a list of a Hotel-Nation, when it shows the hotels in a city or in a nation to the user, and, using that information, ask to the correct shard when the user want to find a specific hotel.
+
+For the second one it could be useful to store the informations about the nation's name and the nation's identifier ( shard-key ) in the primary shard. Doing this, when the client want to read all the nations stored in the database, the system could simply answer from one shard with the nation name and the shard-key. So the client application can store this information in memory and reused it whenever it wants because it is supposed that it would not change frequently in the database.
+
+The new collection "Nation" could simply be:
 ```
 {
-    _id: 2356
-   Name: Hotel Parco Verde
-   Description: "Bellissimo hotel immerso nel verde"
-   NumberReview: 21
-   AverageRating: 6.0
-   ServiceRating: 8.0
-   CleanlinessRating: 7.0
-   PositionRating: 8.0
-   Nation: "Italia"
-   City: "Napoli"
-   NationID: 2457564 ## the key shard
-   Reviews: [
-		{
-                        _id: 3245
-			Reviewer:"GuidoGagl"
-			Text: " Bella posizione, ma sporco"
-   			Vote: 8.0
-   			Month: 'dec'
-   			Year: 2018
-		},
-		
-		{	
-                        _id: 3789
-			Reviewer:"MatteoD"
-			Text: " Mi sono trovato molto bene!"
-   			Vote: 9.0
-   			Month: 'nov'
-   			Year: 2018
-		}
-	     ]
+    name: "Italy"
+    id: 478998765
 }
 ```
-
-In order to make  the read operation for the "reviewer" collection more efficient, it is important to modify event their documents. Indeed, according with the uses cases diagram, when a user asks for a reviewer documents, the system have also to read all the reviews done by it. So, since that the system doesn't know about in which Nation are the hotels with the reviews associated, it has to perform queries on all the shards in the cluster.
-
-To avoid this issue it is sufficient to modify the reviews collection adding the shard key that the system needs to know to find the exact position of the shard in which the reviews, that it wants to find, are stored.
+     
+For the last one it could be enough to store the information about in which Nation every reviewer made their reviews. A possibile solution could be modify the Nation collection create before inserting a list of reviewer: 
 
 ```
 {
-   _id: 2356
-   Name: GuidoGagl
-   Reviews:
-       [
-           {
-            nationId: 65343
-            reviewsId: [5367843, 15267384, 1362843]
-            },
-            {
-            nationId: 52738
-            reviewsId: [ 235465 ]
-            }
-       ]
+    name: "Italy"
+    id: 478998765
+    reviewer: ["GuidoGagl", "MatteDJon"]
 }
 ```
+
+Note that it is likely that reviewer made the most of their review for the nation in which they live. So it is probable that this information could be not repeated a lot between the documents of this collection. Furthermore in order to optimize this operation it could be possibile to provide an indexing system for the users using mongo. 
   
 ## PyMongo Framework 
 

@@ -15,13 +15,13 @@ The _Hotel_ entity also have a 0..N-1 relationship with the _Review_ entity, bec
 
 The _Review_ entity represents a generic reviews written by a reviewer. For that reason, there is a 1-0..N with the _Reviewer_ entity, because each review is done by only one reviewer, while each reviewer can have done 0 or an undefined number of review. The attributes are the text,vote, month and year.
 
-The last entity is the _Reviewer_ entity, whose only characterazing attribute is the 'name'
+The last entity is the _Reviewer_ entity, whose only characterazing attribute is the 'name'.
 
 ## Data Model
 
-The entities in the Analysis Classes diagram has been translated into the database using JSON and MongoDB with two collections.
+The entities in the Analysis Classes diagram have been translated into the database using JSON and MongoDB with two collections.
 
-The first one is the _User_ collection whose attributes are the same of the entity.
+The first one is the _User_ collection whose attributes are the same of the entity, with the addition of the MongoID.
 
 **User Collection**
 

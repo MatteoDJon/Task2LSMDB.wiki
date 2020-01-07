@@ -1,5 +1,15 @@
-## Data Model
+## Analysis Classes
 ![Analysis Classes Diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/UML_Analysis_Classes.png)
+
+Qui la descrizione del diagramma delle classi d'analisi
+
+## Data Model
+
+Qui la descrizione di come abbiamo implementato il diagramma delle classi d'analisi usando JSON e MongoDB
+( come abbiamo esplicitato le relazioni ? City e Nation come attributi, Review attraverso document embedding, Reviewer come attributo di Review )
+--> due sole collection: Hotel e User
+
+
 
 The entities represented in the UML Analysis Classes has been translated into the database with 4 collections. <br/>The polar star for these realization is the intention of translating the entities into a data structure that can be best suited for our use cases.
 

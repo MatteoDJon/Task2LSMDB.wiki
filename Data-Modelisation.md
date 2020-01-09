@@ -23,7 +23,7 @@ The **Hotel** entity represents an hotel, whose data have been scraped and inser
 
 The last two attributes are statical and not dinamical because the scraper has the ability to take only the most recent reviews. So the computation done on them would have missed a big part of the review history and all the other ratings( cleanliness, quality/price, position and service) that the sites personally compute and the scraper could takes.
 
-The **Hotel** entity and the **City** entity have a one to many relationship (City 1..N Hotel), because each hotel is located in only one city, and each city must have at least one hotel to be mapped.
+The **Hotel** entity and the **City** entity have a one to many relationship (City 1 - 1..N Hotel), because each hotel is located in only one city, and each city must have at least one hotel to be mapped.
 
 The **Review** entity represents a generic reviews written by a reviewer. His attributes are:
 
@@ -33,7 +33,6 @@ The **Review** entity represents a generic reviews written by a reviewer. His at
 * year
 
 There is a one to many relationship between the **Hotel** entity and the **Rewiew** entity ( Hotel 1-0..N Review ), because it's possible that an hotel doesn't have any review but at the same time to have more than one; on the other hand, a review is done only on an Hotel.
-
 
 The last entity is the **Reviewer** entity, whose only characterising attribute is the 'name'.
 

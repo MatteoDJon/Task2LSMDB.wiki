@@ -22,7 +22,6 @@ At the end, the list of the hotels, with their attributes, from which statistics
 
 In addition, the user can search a specific reviewer or hotel and if it's found by the application in the db, their relative informations (namely,for an hotel the nation,city,number or reviews and all the ratings, while for an user all of the reviews it has done) will be shown.
 
-
 If the user is an administrator, it can confirm its identity by logging in with its credentials. 
 From this point the admin will be able to execute various operations not executable by common users such as:
 

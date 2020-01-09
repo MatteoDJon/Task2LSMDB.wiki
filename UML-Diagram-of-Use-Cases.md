@@ -6,12 +6,18 @@ In this document is detailed the UML diagram of Use Case of the application. In 
 In all the sections is shown the specific UML Diagram per user and documented it with its description.
 
 ## UML Diagram of Use Case of the Generic User
-
 ![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_generic_user.png)
 
 First of all the application has 3 types of user: **Generic User**, **Administrator** and **Spider**. The Generic User represent a generalisation of the Administrator in order to allow him to perform the same operations of the Generic User and other personal operations.
 
 The operations permitted to the Generic User are:
+1. **Browse Nations**: the user can view the list of the nations present in the database. Then he/she can ask several operations: 
+   1. View a specific Nation analytics or statistic. 
+   2. If it is an administrator he/she can delete one nation, note that a nation delete involves the delete of all the cities connected to that nation. 
+   3. Browse the list of the cities in the database. Once they are shown the user can now perform others operations like:
+      1.   
+
+
 
 1. **Read statistics**: the user can read the statistics of a nation or a city that has to be specified at run-time. The **statistics** are described as: the number of hotels ( in a specified city or nation ) which specific rating of an attribute is included in 3 ranges: _Positive_, _Medium_ and _Negative_. The rating attributes are: _position_, _cleanliness_, _quality/price_, _service_ and _average vote_.
 
@@ -23,10 +29,7 @@ The operations permitted to the Generic User are:
 
 5. **Read command list**: the user can read the list of the commands available to be executable.
 
-## UML Diagram of Use Case of the Administrator
-![archetture diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/uml_use_case_admin.png)
-
-**Note:** In the diagram the **blue** charts refer to the ones in the Generic User diagram.
+### UML Diagram of Use Case of the Administrator
 
 The administrator is generalized by the "Generic User", so it has all of its use cases. In addition **the admin has the right to perform exclusive operations during the workflow of the generic user**, such as delete the entites that the application shows. 
 

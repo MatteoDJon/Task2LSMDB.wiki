@@ -40,9 +40,9 @@ The **Reviewer** entity has a one to many relationship with the entity **Review*
 
 ## Data Model
 
-The entities in the Analysis Classes diagram have been translated into the database using JSON and MongoDB with two collections.
+The entities in the Analysis Classes diagram have been translated into a document-type database, using the JSON syntax in the examples below. 
 
-The first one is the _User_ collection whose attributes are the same of the entity, with the addition of the MongoID.
+The first one is the **User collection** whose attributes are the same of the entity, with the addition of an identifier.
 
 **User Collection**
 
@@ -52,12 +52,16 @@ The first one is the _User_ collection whose attributes are the same of the enti
    Username: admin
    Password: admin
 }
-
 ``` 
-The second one is the _Hotel_ Collection. Other than containing the attributes present in its entity, other additional fields have been added inside because of the traduction of the relationships present.
+The second one is the **Hotel Collection**. 
+
+Other than containing the attributes present in its entity, other additional fields have been added inside because of the traduction of the relationships present. 
+
 First, both the 'Nation' and 'City' entities have been translated as attributes inside the collection. 
-Second, each 'Review' entity per hotel has been inserted as an embedded document inside (in this way one of the most commonly used use case is easily satisfiable, in fact with this solution when an hotel is searched, the application has an
-immediat access to its reviews). Integrated inside each  embedded 'Review' document there is also the 'Reviewer', an attribute represeting the traduction of the relationship between the review and the reviewer.
+
+Second, each 'Review' entity per hotel has been inserted as an embedded document inside an array of reviews (in this way one of the most commonly used use case is easily satisfiable, in fact with this solution when an hotel is searched, the application has an immediate access to its reviews). 
+
+Integrated inside each  embedded 'Review' document there is also the 'Reviewer', an attribute represeting the traduction of the relationship between the review and the reviewer.
 
 
 **Hotel Collection**

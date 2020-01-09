@@ -1,6 +1,6 @@
 In this document is detailed the UML diagram of Use Case of the application. In order to make the diagram more readable the document is divided in 3 section:
 * Diagram of Use Case of Generic User
-* Diagram of Use Case of Administrator
+  * Diagram of Use Case of Administrator
 * Diagram of Use Case of Spider
 
 In all the sections is shown the specific UML Diagram per user and documented it with its description.

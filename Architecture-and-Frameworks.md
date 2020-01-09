@@ -61,8 +61,6 @@ That's solution has been adopted in the application, in fact  **the datas have b
 
 The system will provides a primary shard, in which there are stored all the collection not sharded ( User ) and a part of the collection sharded by nation, and on the other cluster-nodes the sharded datas spread by nation, namely the collection Hotel. 
 
-![](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/soft_arch3.png)
-
 #### Sharding Strategy
 According to mongoDb [documentation](https://docs.mongodb.com/manual/sharding/#sharding-strategy) it is necessary to choose a shard strategy among those offered by mongo.
 
@@ -98,6 +96,8 @@ For the last one it could be enough to store the information in which Nation eve
 ```
 
 Note that it is likely that reviewer writes the majority of its review in the nation where it lives. So it is probable that this information won't be not repeated a lot between the documents of this collection. Furthermore in order to optimize this operation it could be possibile to provide an indexing system for the users using mongo. 
+
+![](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/soft_arch3.png)
   
 ## PyMongo Framework 
 

@@ -27,5 +27,13 @@ where "XXX.X.X.X" is the public server IP.
 
 Finally on each machine has been installed the last stable version of mongoDb and tested its functionality.
 
+## Security
+
+In order to set an internal membership authentication, mongoDb provides two types of  configuration: x.509 and KeyFile authentication. Since that the x.509 protocol needs a x.509 certificate, it is decided to use the [KeyFile Authentication](https://docs.mongodb.com/manual/core/security-internal-authentication/#keyfiles) protocol.
+
+A set of keys are stored in each node using a file and setting the `security.keyFile` config. The client application would use one of the keys stored in the cluster to communicate with the shards. 
+
+This is made in order to easily permit to the administrator of the network to eliminate one of the keys in the key-file on each node, to put offline all the client-applications that use the specific key eliminated.
+ 
 ## Diagram
 ![Sharded Cluster Diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/sharded_cluster_diag.png)

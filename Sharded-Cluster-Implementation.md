@@ -25,5 +25,7 @@ and editing the /etc/host file to:
 
 where "XXX.X.X.X" is the public server IP. 
 
+Finally on each machine has been installed the last stable version of mongoDb and tested its functionality.
+
 ## Diagram
 ![Sharded Cluster Diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/sharded_cluster_diag.png)

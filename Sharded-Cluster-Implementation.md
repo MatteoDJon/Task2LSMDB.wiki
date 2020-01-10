@@ -4,13 +4,15 @@
 
 ## Preliminary 
 
-First of all the cluster system is represented by 6 ubuntu 18.04 servers, all with a minimal installation of the operating system. The step was access with the root credential to each machine and create a sudoer user for continue the installation in a safe way. Then in order to reinforce the security of each node the root access has been disabled by lock the account using:
+First of all the cluster system is represented by 6 ubuntu 18.04 servers, all with a minimal installation of the operating system. 
 
-`$ sudo passwd -l root`  
+The first step was access with the root credential to each machine and create a "sudoer" user to continue the installation in a safe way. Then in order to reinforce the security of each node the root access has been disabled by lock the account using:
+
+```$ sudo passwd -l root```  
 
 The next step, according to the [deploy shard cluster mongo documentation](https://docs.mongodb.com/manual/tutorial/deploy-shard-cluster/) has been change the hostnames of each machine, that came with random one, to a more meaningful and logic one. The operations done on each are:
 
-`$ sudo hostnamectl set-hostname shard-server1`
+```$ sudo hostnamectl set-hostname shard-server1```
 
 and editing the /etc/host file to:
 

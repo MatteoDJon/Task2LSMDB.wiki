@@ -1,0 +1,1 @@
+![Sharded Cluster Diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/sharded_cluster_diag.png)

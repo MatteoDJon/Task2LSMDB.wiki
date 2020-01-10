@@ -14,12 +14,14 @@ The next step, according to the [deploy shard cluster mongo documentation](https
 
 and editing the /etc/host file to:
 
-> 127.0.0.1   localhost
+```
+  127.0.0.1   localhost
   127.0.0.1   shard-server1
   ::1     localhost ip6-localhost ip6-loopback
   ff02::1 ip6-allnodes
   ff02::2 ip6-allrouters 
   XXX.X.X.X  shard-server1
+```
 
 where "XXX.X.X.X" is the public server IP. 
 

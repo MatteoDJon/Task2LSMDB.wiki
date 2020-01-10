@@ -1,1 +1,29 @@
+## Introduction
+
+--> qui un introduzione all'implementazione e alla struttura del documento
+
+## Preliminary 
+
+First of all the cluster system is represented by 6 ubuntu 18.04 servers, all with a minimal installation of the operating system. The step was access with the root credential to each machine and create a sudoer user for continue the installation in a safe way. Then in order to reinforce the security of each node the root access has been disabled by lock the account using:
+
+> $ sudo passwd -l root  
+
+The next step, according to the [deploy shard cluster mongo documentation](https://docs.mongodb.com/manual/tutorial/deploy-shard-cluster/) has been change the hostnames of each machine, that came with random one, to a more meaningful and logic one. The operations done on each are:
+
+>  $ sudo hostnamectl set-hostname shard-server1
+
+and editing the /etc/host file to:
+
+> 127.0.0.1   localhost
+  127.0.0.1   shard-server1
+
+  # The following lines are desirable for IPv6 capable hosts
+  ::1     localhost ip6-localhost ip6-loopback
+  ff02::1 ip6-allnodes
+  ff02::2 ip6-allrouters 
+  XXX.X.X.X  shard-server1
+
+where "XXX.X.X.X" is the public server IP. 
+
+## Diagram
 ![Sharded Cluster Diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/sharded_cluster_diag.png)

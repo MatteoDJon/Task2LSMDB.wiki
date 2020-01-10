@@ -18,7 +18,7 @@ The operations permitted to the Generic User are:
 
 Every time the user ask for statistic or analytics, it is shown a list of the corresponding hotels ( of the city or the nation involved ). 
 
-Note that if the user delete a specific nation, this operation on cascade delete all the cities, the hotels and the Review in that nation. The same reasoning can be done for a city deletion.
+Note that if the user delete a specific nation, this operation on cascade delete all the cities, the hotels and the review in that nation. The same reasoning can be done for a city deletion.
  
 2. **Find Hotel**: the user can search for a specific hotel by searching with its name; if it's present in the system, it will be shown with all the informations and all of the written reviews about it. With every review is also shown the name of the reviewer that created it. If the user is the **administrator** he/she can even delete an hotel or a review after he has seen it. Note that an hotel deletion involves the deletion of all of his reviews.
 

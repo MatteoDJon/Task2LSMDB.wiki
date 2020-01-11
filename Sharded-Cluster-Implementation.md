@@ -39,3 +39,5 @@ This is made in order to easily permit to the administrator of the network to el
  
 ## Diagram
 ![Sharded Cluster Diagram](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/sharded_cluster_diag.png)
+
+## config server configuration

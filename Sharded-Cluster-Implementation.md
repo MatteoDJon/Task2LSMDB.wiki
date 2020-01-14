@@ -211,5 +211,64 @@ Then has been start the process using:
 $ mongos --config /home/guido/mongos.conf
 ```
 
+Using a mongo-shell connected to the query router, it is, in the first time, created all the users (AdminUser and ClusterAdmin ) necessary to handle the cluster, and then finally shard the database and its collection.
+
+First there is create an user to handle the creation of other users (AdminUser):
+
+```
+> db.getSiblingDB("admin").createUser(
+  {
+    user: "siteUserAdmin",
+    pwd:  ************,     
+    roles: [ { role: "userAdminAnyDatabase", db: "admin" } ]
+  }
+)
+```
+Then it is opened another mongo session with the "siteUserAdmin" credentials and create the clusterAdmin user:
+
+```
+> db.getSiblingDB("admin").createUser(
+  {
+    "user" : "clusterAdmin",
+    "pwd" : *************,
+     roles: [ { "role" : "clusterAdmin", "db" : "admin" } ]
+  }
+)
+```
+Next there are created the users of the application the application
+
+```
+> db.createUser(
+  {
+    "user" : "application",
+    "pwd" : *************,
+     roles: [ { "role" : "read", "db" : "db" } ]
+  }
+)
+
+> db.createUser(
+  {
+    "user" : "spider",
+    "pwd" : *************,
+     roles: [ { "role" : "readWrite", "db" : "db" } ]
+  }
+)
+```
+
+Finally it is opened another mongo shell with clusterAdmin authentication and the are added each shard and replicas to the cluster, after that sharding is enabled and sharding is setted.
+
+```
+> sh.addShard( "repl_shard-server1/shard-server1:27017,shard-server2:27016,shard-server6:27018")
+> sh.addShard( "repl_shard-server2/shard-server2:27017,shard-server3:27016,shard-server1:27018")
+> sh.addShard( "repl_shard-server3/shard-server3:27017,shard-server4:27016,shard-server2:27018")
+> sh.addShard( "repl_shard-server4/shard-server4:27017,shard-server5:27016,shard-server3:27018")
+> sh.addShard( "repl_shard-server5/shard-server5:27017,shard-server6:27016,shard-server4:27018")
+> sh.addShard( "repl_shard-server6/shard-server6:27017,shard-server1:27016,shard-server5:27018")
+
+> sh.enableSharding("db")
+
+> sh.shardCollection("db.hotel", { nation : 1 } )
+```
+
 
 

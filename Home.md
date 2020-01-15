@@ -9,3 +9,7 @@ There are listed the steps of the final documentation of the workgroup 2 from th
 
 There are listed the implementation steps of the workgroup 2 
 1. [Sharded Cluster Implementation](https://github.com/MatteoDJon/Task2LSMDB/wiki/Sharded-Cluster-Implementation)
+2. Index
+3. Code Implementation
+
+There are listed the documentation for the workgroup 3

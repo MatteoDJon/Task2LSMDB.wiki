@@ -11,6 +11,7 @@ There are listed the implementation steps of the workgroup 2
 1. [Sharded Cluster Implementation](https://github.com/MatteoDJon/Task2LSMDB/wiki/Sharded-Cluster-Implementation)
 2. Index
 3. Code Implementation
+4. Testing
 
 There are listed the documentation for the workgroup 3
 1. [Requirements](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.1--Requirements)
@@ -19,3 +20,9 @@ There are listed the documentation for the workgroup 3
 4. [Queries Traduction](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.4-Queries-Traduction)
 
 There are listed the implementation steps of the workgroup 3 
+1. Data porting
+2. Index
+3. Code Implementation
+4. Testing 
+
+Finally there is a manual of usage of the entire application 

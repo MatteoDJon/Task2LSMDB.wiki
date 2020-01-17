@@ -16,3 +16,4 @@ There are listed the documentation for the workgroup 3
 1. [Requirements](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.1--Requirements)
 2. [Uml Case Diagram](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.2-UML-Use-Case-Diagram)
 3. [Data Modelization](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.3-Data-Modelization)
+4. [Queries Traduction](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.4-Queries-Traduction)

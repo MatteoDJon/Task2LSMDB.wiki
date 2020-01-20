@@ -20,9 +20,8 @@ There are listed the documentation for the workgroup 3
 4. [Queries Translation](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.4-Queries-Traduction)
 
 There are listed the implementation steps of the workgroup 3 
-1. Data porting
-2. Index
-3. Code Implementation
-4. Testing 
+1.  Index
+2. Code Implementation
+3. Testing 
 
 Finally there is a manual of usage of the entire application 

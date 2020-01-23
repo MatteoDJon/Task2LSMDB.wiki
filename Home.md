@@ -1,11 +1,11 @@
 There are listed the steps of the final documentation of the workgroup 2 from the course of Large Scale and Multi-Structured Data Bases at the University of Pisa
 
-1. [Application Overview](https://github.com/MatteoDJon/Task2LSMDB/wiki/Application-Overview)
-2. [Actors and Requirements](https://github.com/MatteoDJon/Task2LSMDB/wiki/Actors-and-Requirements)
-3. [UML Diagram of Use Cases](https://github.com/MatteoDJon/Task2LSMDB/wiki/UML-Diagram-of-Use-Cases)
+1. [Application Overview](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.1.1-Application-Overview)
+2. [Actors and Requirements](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.1.2-Actors-and-Requirements)
+3. [UML Diagram of Use Cases](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.1.3-UML-Diagram-of-Use-Cases)
 4. [UML Diagram of Analysis Classes](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/UML_Analysis_Classes.png)
-5. [Data Modelisation](https://github.com/MatteoDJon/Task2LSMDB/wiki/Data-Modelisation)
-6. [Architecture and Frameworks](https://github.com/MatteoDJon/Task2LSMDB/wiki/Architecture-and-Frameworks)
+5. [Data Modelisation](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.1.5-Data-Modelisation)
+6. [Architecture and Frameworks](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.1.6-Architecture-and-Frameworks)
 
 There are listed the implementation steps of the workgroup 2 
 1. [Sharded Cluster Implementation](https://github.com/MatteoDJon/Task2LSMDB/wiki/Sharded-Cluster-Implementation)

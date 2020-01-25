@@ -4,7 +4,7 @@ There are listed the steps of the final documentation of the workgroup 2 from th
 2. [Actors and Requirements](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.1.2-Actors-and-Requirements)
 3. [UML Diagram of Use Cases](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.1.3-UML-Diagram-of-Use-Cases)
 4. [UML Diagram of Analysis Classes](https://github.com/MatteoDJon/Task2LSMDB/blob/master/img/UML_Analysis_Classes.png)
-5. [Data Modelisation](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.1.5-Data-Modelisation)
+5. [Data Modelization](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.1.5-Data-Modelization)
 6. [Architecture and Frameworks](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.1.6-Architecture-and-Frameworks)
 
 There are listed the implementation steps of the workgroup 2 
@@ -17,7 +17,7 @@ There are listed the documentation for the workgroup 3
 1. [Requirements](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.1--Requirements)
 2. [Uml Case Diagram](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.2-UML-Use-Case-Diagram)
 3. [Data Modelization](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.3-Data-Modelization)
-4. [Queries Translation](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.4-Queries-Traduction)
+4. [Queries Translation](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.4-Queries-Translation)
 5. [Architecture and Framework](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.5-Architecture-and-Framework)
 
 There are listed the implementation steps of the workgroup 3 

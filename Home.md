@@ -26,3 +26,4 @@ There are listed the implementation steps of the workgroup 3
 3. Testing 
 
 Finally there is a manual of usage of the entire application 
+[Manual of Usage](https://github.com/MatteoDJon/Task2LSMDB/wiki/4.0-Manual-of-Usage)

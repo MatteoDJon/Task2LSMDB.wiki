@@ -23,7 +23,7 @@ There are listed the documentation for the workgroup 3
 
 There are listed the implementation steps of the workgroup 3 
 1.  [Indexes](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.2.1-Indexes)
-2. [Exporter] (https://github.com/MatteoDJon/Task2LSMDB/wiki/3.2.2-Neo4j-Exporter)
+2. [Exporter](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.2.2-Neo4j-Exporter)
 3.  [Code Implementation](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.2.2-Code-Implementation)
 4. [Testing]() 
 

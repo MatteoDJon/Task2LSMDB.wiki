@@ -12,7 +12,7 @@ There are listed the implementation steps of the workgroup 2
 2. [Indexes](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.2.2-Indexes)
 3. [Scrapers/Exporters](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.2.3-Scrapers-and-Exporters)
 4. [Code Implementation](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.2.4---Code-Implementation)
-5. Testing
+5. [Testing](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.2.5-Testing)
 
 There are listed the documentation for the workgroup 3
 1. [Requirements](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.1.1--Requirements)
@@ -24,6 +24,6 @@ There are listed the documentation for the workgroup 3
 There are listed the implementation steps of the workgroup 3 
 1.  [Indexes](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.2.1-Indexes)
 2.  [Code Implementation](https://github.com/MatteoDJon/Task2LSMDB/wiki/3.2.2-Code-Implementation)
-3. [Testing](https://github.com/MatteoDJon/Task2LSMDB/wiki/2.2.5-Testing) 
+3. [Testing]() 
 
 Finally there is a [Manual of Usage](https://github.com/MatteoDJon/Task2LSMDB/wiki/4.0-Manual-of-Usage) of the entire application 
